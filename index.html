@@ -1,0 +1,5570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colliers Utah — Office Portfolio Intelligence</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #1a1a2e; line-height: 1.5; }
+  
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 8px; }
+  .hero p { opacity: 0.85; font-size: 1.05rem; max-width: 640px; margin: 0 auto 20px; }
+
+  .stats-bar {
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+    padding: 28px 24px;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 700; color: #0f3460; }
+  .stat-label { font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .controls {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding: 16px 24px; background: white; border-bottom: 1px solid #e0e0e0;
+  }
+  .controls input {
+    flex: 1; min-width: 200px; padding: 10px 16px; border: 1px solid #ddd; border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .controls input:focus { outline: none; border-color: #0f3460; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 6px; border: none;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-primary { background: #0f3460; color: white; }
+  .btn-primary:hover { background: #1a1a2e; }
+  .btn-secondary { background: #e8e8e8; color: #333; }
+  .btn-secondary:hover { background: #ddd; }
+  .btn-success { background: #2d6a4f; color: white; }
+  .btn-success:hover { background: #1b4332; }
+
+  .table-wrap { overflow-x: auto; padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: #f8f9fa; padding: 10px 12px; text-align: left; font-weight: 600;
+    border-bottom: 2px solid #e0e0e0; cursor: pointer; white-space: nowrap;
+    user-select: none; position: sticky; top: 0;
+  }
+  th:hover { background: #eef1f5; }
+  th .sort-icon { opacity: 0.3; margin-left: 4px; }
+  th.active .sort-icon { opacity: 1; color: #0f3460; }
+  
+  td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+  tr:hover { background: #f8f9fa; }
+  tr.hidden { display: none; }
+
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  }
+  .tag-office { background: #dbeafe; color: #1e40af; }
+  .tag-industrial { background: #fef3c7; color: #92400e; }
+  .tag-retail { background: #fce7f3; color: #9d174d; }
+  .tag-land { background: #d1fae5; color: #065f46; }
+  .tag-specialty { background: #e0e7ff; color: #3730a3; }
+
+  .email-modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    align-items: center; justify-content: center; z-index: 100;
+  }
+  .email-modal.show { display: flex; }
+  .email-card {
+    background: white; border-radius: 12px; padding: 32px; max-width: 400px;
+    width: 90%; text-align: center;
+  }
+  .email-card h2 { margin-bottom: 8px; }
+  .email-card p { color: #666; margin-bottom: 20px; font-size: 0.95rem; }
+  .email-card input {
+    width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 6px;
+    font-size: 1rem; margin-bottom: 12px;
+  }
+  .email-card input:focus { outline: none; border-color: #0f3460; }
+  .email-card .btn { width: 100%; justify-content: center; }
+
+  .footer {
+    text-align: center; padding: 24px; color: #888; font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.5rem; }
+    .stats-bar { gap: 20px; }
+    .controls { flex-direction: column; }
+    .controls input { width: 100%; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🏢 Colliers Utah — Office Portfolio</h1>
+  <p>405 commercial properties across Utah's Wasatch Front. Sourced from Colliers' public listing platform. Includes pricing, square footage, broker contacts, and property details.</p>
+  <p style="opacity:0.7;font-size:0.85rem;">Last updated: May 12, 2026</p>
+</div>
+
+<div class="stats-bar" id="stats-bar">
+  <div class="stat"><div class="stat-num" id="stat-total">—</div><div class="stat-label">Total Properties</div></div>
+  <div class="stat"><div class="stat-num" id="stat-office">—</div><div class="stat-label">Office</div></div>
+  <div class="stat"><div class="stat-num" id="stat-industrial">—</div><div class="stat-label">Industrial</div></div>
+  <div class="stat"><div class="stat-num" id="stat-retail">—</div><div class="stat-label">Retail</div></div>
+  <div class="stat"><div class="stat-num" id="stat-land">—</div><div class="stat-label">Land</div></div>
+  <div class="stat"><div class="stat-num" id="stat-priced">—</div><div class="stat-label">With Prices</div></div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search by name, address, broker, type..." oninput="filterTable()">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn btn-primary" onclick="downloadCSV()">⬇ Download CSV</button>
+    <button class="btn btn-success" onclick="showEmailGate()">✉ Download with Email</button>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table id="data-table">
+    <thead>
+      <tr>
+        <th onclick="sortTable(0)" id="th-0">Name <span class="sort-icon">▲▼</span></th>
+        <th onclick="sortTable(1)" id="th-1">Type <span class="sort-icon">▲▼</span></th>
+        <th onclick="sortTable(2)" id="th-2">Price <span class="sort-icon">▲▼</span></th>
+        <th onclick="sortTable(3)" id="th-3">SqFt <span class="sort-icon">▲▼</span></th>
+        <th onclick="sortTable(4)" id="th-4">Acres <span class="sort-icon">▲▼</span></th>
+        <th onclick="sortTable(5)" id="th-5">Brokers <span class="sort-icon">▲▼</span></th>
+        <th onclick="sortTable(6)" id="th-6">Transaction <span class="sort-icon">▲▼</span></th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+</div>
+
+<div class="footer">
+  Data sourced from Colliers public listings. Prepared for commercial real estate analysis.
+</div>
+
+<!-- Email Gate Modal -->
+<div class="email-modal" id="email-modal">
+  <div class="email-card">
+    <h2>📥 Download Portfolio</h2>
+    <p>Enter your email to receive the full dataset (405 properties, CSV format).</p>
+    <input type="email" id="email-input" placeholder="you@example.com" required>
+    <button class="btn btn-success" onclick="sendDownload()">Send Download Link</button>
+    <button class="btn btn-secondary" style="margin-top:8px;" onclick="hideEmailGate()">Skip — Download Now</button>
+  </div>
+</div>
+
+<script>
+// ====== DATA (inlined from compiled JSON) ======
+const PROPERTIES = [
+  {
+    "name": "Industrial For Lease — 2436 W 700 S, Highland, UT 84003, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.58 / SF",
+    "sqft": "10,425",
+    "acres": "",
+    "brokers": "Brandon Fugal; Mckay Fugal",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/gateway-pines/usa-2436-w-700-s-highland-ut-84003-usa/usa1164148"
+  },
+  {
+    "name": "Land For sale — home not business, 1170 E 3200 N, Lehi, UT 84043, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Agricultural\nLocation\nOpen map\nMap\nSatellite\nKeyboard shortcuts",
+    "price": "",
+    "sqft": "",
+    "acres": "1.15",
+    "brokers": "Kent Kohlhase; Stu Thain",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lehi-hard-corner-lot-1170-e-3200-n/usa-home-not-business-1170-e-3200-n-lehi-ut-84043-usa/usa1164764"
+  },
+  {
+    "name": "Retail For Lease — 155 N Main St, Heber City, UT 84032, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$27 / year",
+    "sqft": "4,722",
+    "acres": "",
+    "brokers": "Mark Haroldsen",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/151-155-n-main-st/usa-155-n-main-st-heber-city-ut-84032-usa/usa1165222"
+  },
+  {
+    "name": "Office For Lease — 472 E 1750 N, Vineyard, UT 84057, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$15.50 / SF",
+    "sqft": "2,400",
+    "acres": "",
+    "brokers": "Josh Martin; Brandon Huntsman",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/vineyard-office/usa-472-e-1750-n-vineyard-ut-84057-usa/usa1165497"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 1605 W 2100 S, Salt Lake City, UT 84119, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "",
+    "sqft": "29,160",
+    "acres": "1.03",
+    "brokers": "Rusty Bollow; Bobby Stevens; Ethan Wallace",
+    "photos": "13",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1605-w-2100-s/usa-1605-w-2100-s-salt-lake-city-ut-84119-usa/usa1165464"
+  },
+  {
+    "name": "Office For Lease — 670 E 3900 S, Millcreek, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17 / SF",
+    "sqft": "4,092",
+    "acres": "",
+    "brokers": "Rusty Lugo",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/oakbrook-plaza-i-ii/usa-670-e-3900-s-millcreek-ut-84107-usa/usa1132978"
+  },
+  {
+    "name": "Industrial For Lease — 1655 W Maple St, Mapleton, UT 84664, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.07 / SF",
+    "sqft": "3,000",
+    "acres": "",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mapleton-industrial-flex-space/usa-1655-w-maple-st-mapleton-ut-84664-usa/usa1165473"
+  },
+  {
+    "name": "Industrial For Lease — 111 N Geneva Rd, Orem, UT 84057, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.08 / SF",
+    "sqft": "11,579",
+    "acres": "",
+    "brokers": "Dan Ford",
+    "photos": "17",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/111-n-geneva-road/usa-111-n-geneva-rd-orem-ut-84057-usa/usa1165841"
+  },
+  {
+    "name": "Industrial For Lease — 4231 S State St, Millcreek, UT 84107, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17.60 / year",
+    "sqft": "7,500",
+    "acres": "",
+    "brokers": "Marcy Pitman; Don Enlow",
+    "photos": "13",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/4231-s-state-st-for-lease/usa-4231-s-state-st-millcreek-ut-84107-usa/usa1151464"
+  },
+  {
+    "name": "Office For Lease — 2600 W Executive Pkwy, Lehi, UT 84048, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$29 / SF",
+    "sqft": "10,309",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/thanksgiving-park-4/usa-2600-w-executive-pkwy-lehi-ut-84048-usa/usa1165542"
+  },
+  {
+    "name": "Industrial For Lease — 142 1800 W, Lindon, UT 84042, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.20 / mo",
+    "sqft": "13,042",
+    "acres": "",
+    "brokers": "Josh Martin; Brandon Huntsman",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-office-warehouse/usa-142-1800-w-lindon-ut-84042-usa/usa1151011"
+  },
+  {
+    "name": "Office For Lease — 11231 N Sunset Dr, Highland, UT 84003, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$25 / SF",
+    "sqft": "5,296",
+    "acres": "",
+    "brokers": "Eric Larsen",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/highland-professional-office-building/usa-11231-n-sunset-dr-highland-ut-84003-usa/usa1165552"
+  },
+  {
+    "name": "Office For Lease — 335 S 560 W, Lindon, UT 84042, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18.75 / year",
+    "sqft": "35,972",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/canopy-4-sublease/usa-335-s-560-w-lindon-ut-84042-usa/usa1140385"
+  },
+  {
+    "name": "Office For Lease — 3301 N Ashton Blvd, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / year",
+    "sqft": "6,370",
+    "acres": "",
+    "brokers": "John Petersen; Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/thanksgiving-park-5-for-lease/usa-3301-n-ashton-blvd-lehi-ut-84043-usa/usa1119930"
+  },
+  {
+    "name": "Industrial For Lease — 1152 E 1060 N, Spanish Fork, UT 84660, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "$3,100 / mo",
+    "sqft": "2,310",
+    "acres": "",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/expressway-business-park/usa-1152-e-1060-n-spanish-fork-ut-84660-usa/usa1165630"
+  },
+  {
+    "name": "Office For Lease — 168 E 5900 S, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$2,500 / mo",
+    "sqft": "1,028",
+    "acres": "",
+    "brokers": "Cameron Fairbanks; James Yeates",
+    "photos": "11",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/murray-office/usa-168-e-5900-s-murray-ut-84107-usa/usa1165656"
+  },
+  {
+    "name": "Office For Lease — 1441 W Innovation Way, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$33 / year",
+    "sqft": "7,546",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/innovation-pointe-iii-for-lease/usa-1441-w-innovation-way-lehi-ut-84043-usa/usa1136625"
+  },
+  {
+    "name": "Office For Sublease — 10855 S River Front Pkwy, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$23.75 / year",
+    "sqft": "15,114",
+    "acres": "",
+    "brokers": "Travis Yates; Vic Galanis; Alisha Knapp",
+    "photos": "39",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/10855-s-river-front-parkway/usa-10855-s-river-front-pkwy-south-jordan-ut-84095-usa/usa1165753"
+  },
+  {
+    "name": "Industrial For Lease — 1204 W 3470 N, Spanish Fork, UT 84660, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.25 / SF",
+    "sqft": "8,880",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/spanish-fork-flex-space/usa-1204-w-3470-n-spanish-fork-ut-84660-usa/usa1165028"
+  },
+  {
+    "name": "Industrial For Lease — 522 S Commerce Rd, Orem, UT 84058, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.15 / SF",
+    "sqft": "1,000",
+    "acres": "",
+    "brokers": "Cameron Fairbanks; Justin Irvine; James Yeates",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industrial-flex-unit/usa-522-s-commerce-rd-orem-ut-84058-usa/usa1165025"
+  },
+  {
+    "name": "Office For Lease — 3115 S Lion Ln, Holladay, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$27 / year",
+    "sqft": "1,700",
+    "acres": "",
+    "brokers": "Peggy Garcia; Victoria Garcia",
+    "photos": "18",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lion-ln/usa-3115-s-lion-ln-holladay-ut-84121-usa/usa1165012"
+  },
+  {
+    "name": "Office For Lease — 12936 Frontrunner Blvd, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$28.75 / year",
+    "sqft": "12,884",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/vista-station-4-for-lease/usa-12936-frontrunner-blvd-draper-ut-84020-usa/usa1134946"
+  },
+  {
+    "name": "Office For Lease — 84 W 4800 S, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "1,911",
+    "acres": "",
+    "brokers": "Orden Yost",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/84-w-4800-s-murray-utah-granton-square/usa-84-w-4800-s-murray-ut-84107-usa/usa1165057"
+  },
+  {
+    "name": "Retail For Lease — 5900 S State St, Murray, UT 84107, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "3,000",
+    "acres": "",
+    "brokers": "Stu Thain",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/state-place-east/usa-5900-s-state-st-murray-ut-84107-usa/usa1165031"
+  },
+  {
+    "name": "Retail For Lease — 600 Mill Rd, Vineyard, UT 84059, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "11,000",
+    "acres": "",
+    "brokers": "Cameron Simonsen; Lori Coburn",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-yard/usa-600-mill-rd-vineyard-ut-84059-usa/usa1135288"
+  },
+  {
+    "name": "Office For Lease — 9125 Monroe Plaza Way, Sandy, UT 84070, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$2,100 / mo",
+    "sqft": "1,075",
+    "acres": "",
+    "brokers": "Spencer Croshaw; Cameron Fairbanks",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/monroe-plaza-office-suite/usa-9125-monroe-plaza-way-sandy-ut-84070-usa/usa1164954"
+  },
+  {
+    "name": "Retail For Lease — 6695 Wasatch Blvd, Cottonwood Heights, UT 84121, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "Mixed Use\nBuilding Class\nClass A\nRelated Documents",
+    "price": "",
+    "sqft": "45,000",
+    "acres": "",
+    "brokers": "Tim Simonsen; Mariko Mimnaugh",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/wasatch-rock/usa-6695-wasatch-blvd-cottonwood-heights-ut-84121-usa/usa1165349"
+  },
+  {
+    "name": "Office For Lease — 2912 Executive Pkwy, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24 / year",
+    "sqft": "3,580",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/uvu-lehi-campus-1/usa-2912-executive-pkwy-lehi-ut-84043-usa/usa1135168"
+  },
+  {
+    "name": "Office For Lease — 10011 S. Centennial Pkwy., Sandy, UT 84070",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$27 / year",
+    "sqft": "10,256",
+    "acres": "",
+    "brokers": "Chris Kirk; Travis Yates",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/one-sandy-center-move-in-ready-office-space/usa-10011-s-centennial-pkwy-sandy-ut-84070/usa1090603"
+  },
+  {
+    "name": "Office For Lease — 66 Wadsworth Park Dr, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "37,927",
+    "acres": "600",
+    "brokers": "Jared Booth; Gwen Knight; Andrew Whitworth",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/66-east/usa-66-wadsworth-park-dr-draper-ut-84020-usa/usa1164919"
+  },
+  {
+    "name": "Industrial For Lease — 6460 W 300 S, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "533,863",
+    "acres": "",
+    "brokers": "Jeremy Jensen; Thomas Freeman; Travis Healey; Jeremy Terry",
+    "photos": "1",
+    "year": "2027",
+    "url": "https://www.colliers.com/en/properties/copper-crossing-building-8/usa-6460-w-300-s-salt-lake-city-ut-84104-usa/usa1150639"
+  },
+  {
+    "name": "Retail For Lease — 757 E 12300 S, Draper, UT 84020, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / year",
+    "sqft": "2,800",
+    "acres": "",
+    "brokers": "Mariko Mimnaugh",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/dillman-square/usa-757-e-12300-s-draper-ut-84020-usa/usa1160843"
+  },
+  {
+    "name": "Office For Lease — 580 S State St, Orem, UT 84058, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "1,015",
+    "acres": "",
+    "brokers": "John Monson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/troon-office-park-for-lease/usa-580-s-state-st-orem-ut-84058-usa/usa1109334"
+  },
+  {
+    "name": "Office For Sublease — 3411 Mountain Vista Pkwy, Provo, UT 84606, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$16 / year",
+    "sqft": "6,497",
+    "acres": "",
+    "brokers": "Josh Martin; Brandon Huntsman",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mountain-vista-office-provo-for-sublease/usa-3411-mountain-vista-pkwy-provo-ut-84606-usa/usa1160317"
+  },
+  {
+    "name": "Land For Lease — N Frontage Rd, Springville, UT, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1,875",
+    "sqft": "",
+    "acres": "10",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/springville-land-for-lease/usa-n-frontage-rd-springville-ut-usa/usa1160865"
+  },
+  {
+    "name": "Office For Lease — 350 E Center St, Provo, UT 84606, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$20.40 / year",
+    "sqft": "1,000",
+    "acres": "",
+    "brokers": "Cameron Fairbanks; James Yeates",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/center-street-office-suite-for-lease/usa-350-e-center-st-provo-ut-84606-usa/usa1160882"
+  },
+  {
+    "name": "Office For Lease — 7135 S Highland Dr, Cottonwood Heights, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18 / year",
+    "sqft": "2,000",
+    "acres": "",
+    "brokers": "William Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/7135-s-highland-dr-for-lease/usa-7135-s-highland-dr-cottonwood-heights-ut-84121-usa/usa1160562"
+  },
+  {
+    "name": "Office For Sublease — 795 E 340 S, American Fork, UT 84003, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$17 / year",
+    "sqft": "8,488",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/broadstone-square-office-bldg-2-for-sublease/usa-795-e-340-s-american-fork-ut-84003-usa/usa1160220"
+  },
+  {
+    "name": "Retail For Lease — 2450 W Executive Pkwy, Lehi, UT 84043, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$32 / year",
+    "sqft": "4,140",
+    "acres": "4",
+    "brokers": "John Petersen; Brandon Fugal",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/thanksgiving-park-retail-3/usa-2450-w-executive-pkwy-lehi-ut-84043-usa/usa1160684"
+  },
+  {
+    "name": "Industrial For Lease — 1275 N 750 W, Springville, UT 84663, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.10 / SF",
+    "sqft": "9,000",
+    "acres": "",
+    "brokers": "James Yeates",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/spring-creek-industrial/usa-1275-n-750-w-springville-ut-84663-usa/usa1160429"
+  },
+  {
+    "name": "Land For Lease — 1000 E State St, Lehi, UT 84043, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$3,500 / mo",
+    "sqft": "",
+    "acres": "0.74",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lehi-land/usa-1000-e-state-st-lehi-ut-84043-usa/usa1160788"
+  },
+  {
+    "name": "Office For Sublease — 12162 Business Park Dr, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$11.40 / year",
+    "sqft": "5,956",
+    "acres": "",
+    "brokers": "Don Enlow; Marcy Pitman",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/12162-business-park-dr-for-sublease/usa-12162-business-park-dr-draper-ut-84020-usa/usa1153133"
+  },
+  {
+    "name": "Land For sale — Loafer Mountain Pkwy, Salem, UT, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Mixed Use\nRelated Documents",
+    "price": "",
+    "sqft": "",
+    "acres": "148",
+    "brokers": "Brandon Goodman; Nate Monson; Sage Shepard",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/salem-central-future-mixed-use-development/usa-loafer-mountain-pkwy-salem-ut-usa/usa1152664"
+  },
+  {
+    "name": "Office For Lease — 5217 S State St, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17 / year",
+    "sqft": "10,358",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-pointe-53rd-for-lease/usa-5217-s-state-st-murray-ut-84107-usa/usa1152979"
+  },
+  {
+    "name": "Industrial For Lease — 4202 Riverboat Rd, Taylorsville, UT 84123, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "113,262",
+    "acres": "19.24",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/jordan-river-innovation-center-now-pre-leasing/usa-4202-riverboat-rd-taylorsville-ut-84123-usa/usa1137950"
+  },
+  {
+    "name": "Retail For Lease — 4000 S Midland Dr, West Haven, UT 84401, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "75,000",
+    "acres": "1.5",
+    "brokers": "Stu Thain; Tim Simonsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/west-haven-town-center/usa-4000-s-midland-dr-west-haven-ut-84401-usa/usa1038742"
+  },
+  {
+    "name": "Industrial For Lease — 3511 S 300 W, South Salt Lake, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$0.78 / mo",
+    "sqft": "8,147",
+    "acres": "",
+    "brokers": "Jeremy Terry; Thomas Freeman; Travis Healey",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/warehouse-available-3511-south-300-west/usa-3511-s-300-w-south-salt-lake-ut-84115-usa/usa1136811"
+  },
+  {
+    "name": "Industrial For Lease — 4866 S Hudson Way, Lehi, UT 84045, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nBuilding Class\nClass A\nRelated Documents",
+    "price": "",
+    "sqft": "247,078",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/boyer-holbrook-building-5-now-completed-for-lease/usa-4866-s-hudson-way-lehi-ut-84045-usa/usa1153057"
+  },
+  {
+    "name": "Office For Lease — 466 S 400 E, Salt Lake City, UT 84111, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$15.50 / year",
+    "sqft": "7,120",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/466-south-400-east-for-lease/usa-466-s-400-e-salt-lake-city-ut-84111-usa/usa1153054"
+  },
+  {
+    "name": "Industrial For Lease — 4105 W Central Ave, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "339,845",
+    "acres": "25.11",
+    "brokers": "Rusty Bollow; Bobby Stevens; Ethan Wallace",
+    "photos": "14",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/central-commerce-center-building-2/usa-4105-w-central-ave-salt-lake-city-ut-84104-usa/usa1134792"
+  },
+  {
+    "name": "Industrial For Lease — 1287 W 300 S St, Lindon, UT 84042, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "15,042",
+    "acres": "",
+    "brokers": "Andy Blunt; Jarrod Hunt",
+    "photos": "16",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-warehouse/usa-1287-w-300-s-st-lindon-ut-84042-usa/usa1149117"
+  },
+  {
+    "name": "Industrial For Lease — 55 Lodestone Way, Tooele, UT 84074, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents\nNinigret Depot Building Flyer\nLocation\nOpen map\nMap\nSatellite\nKeyboard shortcuts",
+    "price": "",
+    "sqft": "90,000",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ninigret-depot-building-640/usa-55-lodestone-way-tooele-ut-84074-usa/usa1150434"
+  },
+  {
+    "name": "Land For Sale and Lease — Sheep Ln, Grantsville, UT, USA",
+    "type": "Land",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1,700",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lakeview-business-park/usa-sheep-ln-grantsville-ut-usa/usa1150168"
+  },
+  {
+    "name": "Industrial For Lease — 350 John Glenn Rd, Salt Lake City, UT 84116, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nCar Spaces",
+    "price": "",
+    "sqft": "285,149",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/building-2-suite-202/usa-350-john-glenn-rd-salt-lake-city-ut-84116-usa/usa1148980"
+  },
+  {
+    "name": "Retail For Lease — 227 Cougar Blvd, Provo, UT 84604, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$25 / year",
+    "sqft": "2,500",
+    "acres": "",
+    "brokers": "Spencer Croshaw",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/north-park-plaza-retail-2nd-generation-restaurant/usa-227-cougar-blvd-provo-ut-84604-usa/usa1157531"
+  },
+  {
+    "name": "Office For Sublease — 650 S 500 W, Salt Lake City, UT 84101, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "17,000",
+    "acres": "",
+    "brokers": "Chris Kirk",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industry-sublease/usa-650-s-500-w-salt-lake-city-ut-84101-usa/usa1157368"
+  },
+  {
+    "name": "Industrial For Lease — 875 Chestnut St, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "16,631",
+    "acres": "16.1",
+    "brokers": "Andy Blunt; Jarrod Hunt",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/875-south-chestnut-street/usa-875-chestnut-st-salt-lake-city-ut-84104-usa/usa1157312"
+  },
+  {
+    "name": "Office For Lease — 45 W 10000 S, Sandy, UT 84070, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24.50 / year",
+    "sqft": "3,566",
+    "acres": "",
+    "brokers": "Greg Pavich",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/centennial-plaza-for-lease/usa-45-w-10000-s-sandy-ut-84070-usa/usa1157493"
+  },
+  {
+    "name": "Office For Lease — 255 Riverbend Way, North Salt Lake, UT 84054, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18 / year",
+    "sqft": "7,466",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverbend-office-for-lease/usa-255-riverbend-way-north-salt-lake-ut-84054-usa/usa1157496"
+  },
+  {
+    "name": "Industrial For Lease — 870 Robinson Dr, North Salt Lake, UT 84054, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "19,900",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/870-robinson-drive/usa-870-robinson-dr-north-salt-lake-ut-84054-usa/usa1158199"
+  },
+  {
+    "name": "Land For Lease — 955 E Woodoak Lane Murray, UT 84117",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "22,651",
+    "acres": "0.52",
+    "brokers": "Orden Yost",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/murray-lease-bts-land/usa-955-e-woodoak-lane-murray-ut-84117/usa1096815"
+  },
+  {
+    "name": "Industrial For sale — 3065 S W Temple St, South Salt Lake, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "14,710",
+    "acres": "0.67",
+    "brokers": "Rusty Bollow; Bobby Stevens; Ethan Wallace",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/3065-s-west-temple/usa-3065-s-w-temple-st-south-salt-lake-ut-84115-usa/usa1158152"
+  },
+  {
+    "name": "Office For Lease — 323 S 600 E, Salt Lake City, UT 84102, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17 / year",
+    "sqft": "1,469",
+    "acres": "",
+    "brokers": "Tanner Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/323-south-600-east-for-lease/usa-323-s-600-e-salt-lake-city-ut-84102-usa/usa1157963"
+  },
+  {
+    "name": "Industrial For Lease — 2322 W 500 N, Springville, UT 84663, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.30 / mo",
+    "sqft": "49,600",
+    "acres": "",
+    "brokers": "Jarrod Hunt; Andy Blunt; Josh Martin",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ironcreek-industrial/usa-2322-w-500-n-springville-ut-84663-usa/usa1157965"
+  },
+  {
+    "name": "Office For Lease — 1300 W Traverse Pkwy, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "206,277",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/panorama-point/usa-1300-w-traverse-pkwy-lehi-ut-84043-usa/usa1157930"
+  },
+  {
+    "name": "Office For Lease — 2000 W Ashton Blvd, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "7,452",
+    "acres": "",
+    "brokers": "John Petersen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/thanksgiving-station-building-5/usa-2000-w-ashton-blvd-lehi-ut-84043-usa/usa1142141"
+  },
+  {
+    "name": "Industrial For Lease — 1530 W 1200 N St, Orem, UT 84057, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "19,406",
+    "acres": "14.28",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "11",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/orem-tech-center/usa-1530-w-1200-n-st-orem-ut-84057-usa/usa1157273"
+  },
+  {
+    "name": "Office For Lease — 1293 W 2200 S, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$9 / SF",
+    "sqft": "7,280",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/metro-business-park-building-r/usa-1293-w-2200-s-west-valley-city-ut-84119-usa/usa1157996"
+  },
+  {
+    "name": "Industrial For sale — 4225 S 500 W, Murray, UT 84123, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "28,000",
+    "acres": "5.78",
+    "brokers": "Rusty Bollow; Ethan Wallace; Bobby Stevens",
+    "photos": "13",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/4225-s-500-w/usa-4225-s-500-w-murray-ut-84123-usa/usa1157435"
+  },
+  {
+    "name": "Industrial For Lease — 3571 S 300 W, Salt Lake City, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$0.75",
+    "sqft": "33,240",
+    "acres": "0.50",
+    "brokers": "Jeremy Terry; Skyler Smith",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/3571-south-300-west/usa-3571-s-300-w-salt-lake-city-ut-84115-usa/usa1160108"
+  },
+  {
+    "name": "Industrial For Lease — 4209 W Central Ave, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "96,788",
+    "acres": "25.11",
+    "brokers": "Rusty Bollow; Bobby Stevens; Ethan Wallace",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/central-commerce-center-building-1/usa-4209-w-central-ave-salt-lake-city-ut-84104-usa/usa1160055"
+  },
+  {
+    "name": "Land For Lease — NEC Antelope Dr & 3000 W, Syracuse, UT, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "2,200",
+    "acres": "7.50",
+    "brokers": "Steve Bowler; Tyson Moore; Dan Moore; Auston Bowler",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/syracuse-landing/usa-nec-antelope-dr-3000-w-syracuse-ut-usa/usa1160067"
+  },
+  {
+    "name": "Office For Lease — 1096 N 450 W, Springville, UT 84663, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1,600",
+    "sqft": "1,200",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/spring-creek-offices-for-lease/usa-1096-n-450-w-springville-ut-84663-usa/usa1160068"
+  },
+  {
+    "name": "Office For Sublease — 1441 W Ute Blvd, Park City, UT 84098, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$31 / year",
+    "sqft": "4,084",
+    "acres": "",
+    "brokers": "Vic Galanis; Travis Yates; Alisha Knapp",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/newpark-1-office-for-sublease/usa-1441-w-ute-blvd-park-city-ut-84098-usa/usa1159750"
+  },
+  {
+    "name": "Industrial For Lease — 6165 W Beagley Rd, West Valley City, UT 84128, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "162,360",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/nexus-commerce-center/usa-6165-w-beagley-rd-west-valley-city-ut-84128-usa/usa1159704"
+  },
+  {
+    "name": "Retail For Lease — 1064 N Main St, Tooele, UT 84074, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "Restaurant\nRelated Documents",
+    "price": "$40 / SF",
+    "sqft": "3,801",
+    "acres": "",
+    "brokers": "Brandon Goodman; Nate Monson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/tooele-zaxbys-sublease/usa-1064-n-main-st-tooele-ut-84074-usa/usa1159666"
+  },
+  {
+    "name": "Office For Sublease — Plaza 9400 Shopping Center, 909 E 9400 S, Sandy, UT 84094, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$25",
+    "sqft": "4,100",
+    "acres": "",
+    "brokers": "Rusty Lugo",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/aspen-plaza-for-lease-sandy-medicalretailoffice/usa-plaza-9400-shopping-center-909-e-9400-s-sandy-ut-84094-usa/usa1159872"
+  },
+  {
+    "name": "Industrial For Lease — 175 W Central Ave, Salt Lake City, UT 84107, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$26,000",
+    "sqft": "5,600",
+    "acres": "7.2",
+    "brokers": "Gordon Jacobson",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millcreek-industrial-outside-storage/usa-175-w-central-ave-salt-lake-city-ut-84107-usa/usa1159837"
+  },
+  {
+    "name": "Retail For Sublease — 979 State St, Salt Lake City, UT 84111, USA",
+    "type": "Retail",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$19.16 / year",
+    "sqft": "15,956",
+    "acres": "",
+    "brokers": "William Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/porsche-downtown/usa-979-state-st-salt-lake-city-ut-84111-usa/usa1159981"
+  },
+  {
+    "name": "Retail For Lease — 5712 W Highlands Loop Rd, West Jordan, UT 84081, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$40 / year",
+    "sqft": "3,294",
+    "acres": "",
+    "brokers": "Jeffrey Harrison; Zach Beaudry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/highlands-landing/usa-5712-w-highlands-loop-rd-west-jordan-ut-84081-usa/usa1159444"
+  },
+  {
+    "name": "Office For Lease — 1375 S Daniels Rd, Heber City, UT 84032, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24 / year",
+    "sqft": "1,131",
+    "acres": "",
+    "brokers": "Mark Haroldsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1375-s-daniels-road-office-for-lease/usa-1375-s-daniels-rd-heber-city-ut-84032-usa/usa1159507"
+  },
+  {
+    "name": "Office For Lease — 10520 S 700 E, Sandy, UT 84070, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17 / year",
+    "sqft": "4,300",
+    "acres": "",
+    "brokers": "Andrew Whitworth",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-samuelson-building-class-b-office-building-for-lease/usa-10520-s-700-e-sandy-ut-84070-usa/usa1159509"
+  },
+  {
+    "name": "Retail For Sublease — 4078 Riverdale Rd, Riverdale, UT 84405, USA",
+    "type": "Retail",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "1,500",
+    "acres": "",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/4078-riverdale-road/usa-4078-riverdale-rd-riverdale-ut-84405-usa/usa1160006"
+  },
+  {
+    "name": "Industrial For Lease — 1082 Market Pl Dr, Spanish Fork, UT 84660, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.32 / mo",
+    "sqft": "3,026",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/expressway-business-park/usa-1082-market-pl-dr-spanish-fork-ut-84660-usa/usa1160151"
+  },
+  {
+    "name": "Industrial For Lease — 1020 S 250 E, Provo, UT 84606, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.25 / mo",
+    "sqft": "10,253",
+    "acres": "",
+    "brokers": "Dan Donaldson",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/kenner-building-for-lease/usa-1020-s-250-e-provo-ut-84606-usa/usa1141852"
+  },
+  {
+    "name": "Industrial For Lease — 271 S American Way, Payson, UT 84651, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$0.85 / SF",
+    "sqft": "13,275",
+    "acres": "",
+    "brokers": "Eric Larsen",
+    "photos": "11",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/payson-officewarehouse-lease/usa-271-s-american-way-payson-ut-84651-usa/usa1159402"
+  },
+  {
+    "name": "Office For Sublease — 7050s Union Park Ave, Midvale, UT 84047, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$22",
+    "sqft": "3,000",
+    "acres": "",
+    "brokers": "Travis Yates; Vic Galanis; Alisha Knapp",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/7050-union-park-ave/usa-7050s-union-park-ave-midvale-ut-84047-usa/usa1155763"
+  },
+  {
+    "name": "Retail For Lease — 64 E 12300 S, Draper, UT 84020, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$29",
+    "sqft": "2,930",
+    "acres": "",
+    "brokers": "Orden Yost",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/draper-crossing-shopping-center/usa-64-e-12300-s-draper-ut-84020-usa/usa1155787"
+  },
+  {
+    "name": "Office For sale — 5089 W 11800 S, Herriman, UT 84096, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$385",
+    "sqft": "17,137",
+    "acres": "",
+    "brokers": "Brandon Fugal; Tim Simonsen; Josh Smith; Angela Kroneberger",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/studio-business-park-for-sale-class-a-office-condos/usa-5089-w-11800-s-herriman-ut-84096-usa/usa1141104"
+  },
+  {
+    "name": "Office For Lease — 1776 S W Temple St, Salt Lake City, UT 84115, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "4,568",
+    "acres": "",
+    "brokers": "Tanner Riedel; Chris Kirk",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/standalone-officeretail-building-for-lease/usa-1776-s-w-temple-st-salt-lake-city-ut-84115-usa/usa1156110"
+  },
+  {
+    "name": "Retail For Lease — 45 State St, Orem, UT 84057, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$4.61/SF",
+    "sqft": "13,300",
+    "acres": "",
+    "brokers": "Kelsie Bowler",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/park-place/usa-45-state-st-orem-ut-84057-usa/usa1132892"
+  },
+  {
+    "name": "Industrial For Lease — 305 S 850 E, Lehi, UT 84043, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.25 / mo",
+    "sqft": "10,753",
+    "acres": "",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "18",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mill-place-park/usa-305-s-850-e-lehi-ut-84043-usa/usa1139461"
+  },
+  {
+    "name": "Retail For Sublease — 3121 N Canyon Rd, Provo, UT 84604, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$24",
+    "sqft": "1,368",
+    "acres": "",
+    "brokers": "Mckay Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/former-provo-dirty-dough-sublease/usa-3121-n-canyon-rd-provo-ut-84604-usa/usa1139182"
+  },
+  {
+    "name": "Retail For Sublease — 855 S 700 E, Orem, UT 84097, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$32",
+    "sqft": "1,610",
+    "acres": "",
+    "brokers": "Mckay Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/orem-dirty-dough-sublease/usa-855-s-700-e-orem-ut-84097-usa/usa1139183"
+  },
+  {
+    "name": "Industrial For Lease — 6955 400 W, Midvale, UT 84047, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1.35",
+    "sqft": "6,126",
+    "acres": "",
+    "brokers": "Peter Gordon",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/warehouseshop-space-for-lease/usa-6955-400-w-midvale-ut-84047-usa/usa1138698"
+  },
+  {
+    "name": "Office For Lease — 32 E Exchange Pl, Salt Lake City, UT 84111, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$28",
+    "sqft": "23,691",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/commercial-club-for-lease/usa-32-e-exchange-pl-salt-lake-city-ut-84111-usa/usa1139399"
+  },
+  {
+    "name": "Office For Lease — 310 E 4500 S, Salt Lake City, UT 84107, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$21.50",
+    "sqft": "6,775",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/310-tower-for-lease/usa-310-e-4500-s-salt-lake-city-ut-84107-usa/usa1139396"
+  },
+  {
+    "name": "Office For Sale and Lease — 7555 Center View Ct, West Jordan, UT 84084, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$14",
+    "sqft": "3,759",
+    "acres": "",
+    "brokers": "Scott Aders; Andrew Whitworth",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/center-view-court-for-sale-or-lease/usa-7555-center-view-ct-west-jordan-ut-84084-usa/usa1139288"
+  },
+  {
+    "name": "Retail For Lease — 541 S 500 E St, American Fork, UT 84003, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$42",
+    "sqft": "1,800",
+    "acres": "",
+    "brokers": "",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/blox-american-fork-retail/usa-541-s-500-e-st-american-fork-ut-84003-usa/usa1139279"
+  },
+  {
+    "name": "Land For sale — 2000 W 400 N, Lindon, UT 84042, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$25.00",
+    "sqft": "",
+    "acres": "9.73",
+    "brokers": "Jarrod Hunt",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/i-15-land-for-sale/usa-2000-w-400-n-lindon-ut-84042-usa/usa1129987"
+  },
+  {
+    "name": "Land For sale — 11233 S Redwood Rd, South Jordan, UT 84095, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1.18",
+    "brokers": "Rusty Lugo",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/11233-south-redwood-road-for-sale/usa-11233-s-redwood-rd-south-jordan-ut-84095-usa/usa1154474"
+  },
+  {
+    "name": "Industrial For sale — 1261 S Redwood Rd, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "17,884",
+    "acres": "1.32",
+    "brokers": "Tanner Riedel; William Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1261-s-redwood-rd-for-sale/usa-1261-s-redwood-rd-salt-lake-city-ut-84104-usa/usa1154476"
+  },
+  {
+    "name": "Industrial For Sublease — 264 S 5750 W, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "Storage\nBuilding Class\nClass A\nRelated Documents",
+    "price": "",
+    "sqft": "222,500",
+    "acres": "",
+    "brokers": "Jeremy Jensen; Jeremy Terry; Skyler Smith",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/city-creek-building-a-dead-storage-sublease/usa-264-s-5750-w-salt-lake-city-ut-84104-usa/usa1154470"
+  },
+  {
+    "name": "Office For Lease — 2174 W Grove Pkwy, Pleasant Grove, UT 84003, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$22 / year",
+    "sqft": "6,897",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/altabank-pleasant-grove-for-lease/usa-2174-w-grove-pkwy-pleasant-grove-ut-84003-usa/usa1154468"
+  },
+  {
+    "name": "Office For Lease — 727 E 930 S, American Fork, UT 84003, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$21 / year",
+    "sqft": "32,440",
+    "acres": "",
+    "brokers": "Brandon Fugal; Gordon Jacobson",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/platinum-building-for-lease/usa-727-e-930-s-american-fork-ut-84003-usa/usa1154894"
+  },
+  {
+    "name": "Office For Lease — 6440 S Wasatch Blvd, Salt Lake City, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$38 / year",
+    "sqft": "6,106",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/office-for-lease-1953-6106-sf/usa-6440-s-wasatch-blvd-salt-lake-city-ut-84121-usa/usa1154900"
+  },
+  {
+    "name": "Industrial For Lease — 650 W 4100 S, Salt Lake City, UT 84123, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "7,230",
+    "acres": "5.50",
+    "brokers": "Jeremy Terry; Skyler Smith",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/650-west-4100-south-for-lease/usa-650-w-4100-s-salt-lake-city-ut-84123-usa/usa1154518"
+  },
+  {
+    "name": "Office For Sublease — 650 500 W, Salt Lake City, UT 84104, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$28 / year",
+    "sqft": "2,674",
+    "acres": "",
+    "brokers": "Chris Kirk",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industry-office-sublease/usa-650-500-w-salt-lake-city-ut-84104-usa/usa1155183"
+  },
+  {
+    "name": "Land For Lease — 3512 S 1000 W, South Salt Lake, UT 84119, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$0.17 / SF",
+    "sqft": "",
+    "acres": "0.75",
+    "brokers": "Marcy Pitman; Don Enlow",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/land-for-lease/usa-3512-s-1000-w-south-salt-lake-ut-84119-usa/usa1155332"
+  },
+  {
+    "name": "Industrial For Lease — 993 N 450 W, Springville, UT 84663, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$0.83 / mo",
+    "sqft": "8,747",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industrial-building-in-springville-industrial-park/usa-993-n-450-w-springville-ut-84663-usa/usa1154643"
+  },
+  {
+    "name": "Office For Sublease — 216 N Orem Blvd, Orem, UT 84057, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$987 / mo",
+    "sqft": "780",
+    "acres": "",
+    "brokers": "Eric Larsen",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/orem-office-sublease/usa-216-n-orem-blvd-orem-ut-84057-usa/usa1154641"
+  },
+  {
+    "name": "Office For Lease — 6936 Promenade Dr, Cottonwood Heights, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18 / year",
+    "sqft": "1,111",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Brandon Fugal",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/hillside-dental-for-lease/usa-6936-promenade-dr-cottonwood-heights-ut-84121-usa/usa1155532"
+  },
+  {
+    "name": "Industrial For Lease — 3790 Great Lakes Dr, West Valley City, UT 84120, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "191,000",
+    "acres": "9.92",
+    "brokers": "Jeremy Jensen; Thomas Freeman; Travis Healey; Jeremy Terry",
+    "photos": "3",
+    "year": "1986",
+    "url": "https://www.colliers.com/en/properties/3790-w-great-lakes-dr/usa-3790-great-lakes-dr-west-valley-city-ut-84120-usa/usa1155505"
+  },
+  {
+    "name": "Industrial For Lease — 593 - 659 N Saratoga Rd Saratoga Springs, UT 84045",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "124,878",
+    "acres": "",
+    "brokers": "Josh Martin; Jarrod Hunt; Brandon Huntsman",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/northshore-commerce-center/usa-593-659-n-saratoga-rd-saratoga-springs-ut-84045/usa1099327"
+  },
+  {
+    "name": "Industrial For Lease — 3155 W Center St, Provo, UT 84601, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1 / SF",
+    "sqft": "120,000",
+    "acres": "",
+    "brokers": "Eric Larsen",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mccoard-airport-industrial-park/usa-3155-w-center-st-provo-ut-84601-usa/usa1131952"
+  },
+  {
+    "name": "Retail For Lease — 2100 S 1000 E, Salt Lake City, UT 84106, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "18,395",
+    "acres": "",
+    "brokers": "Zach Beaudry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-commons-at-sugar-house/usa-2100-s-1000-e-salt-lake-city-ut-84106-usa/usa1131923"
+  },
+  {
+    "name": "Land For sale — 114 N Mill Rd, Vineyard, UT 84059, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Mixed Use\nLocation\nOpen map\nMap\nSatellite\nKeyboard shortcuts",
+    "price": "$28.00",
+    "sqft": "",
+    "acres": "5.70",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/vineyard-mixed-use-land/usa-114-n-mill-rd-vineyard-ut-84059-usa/usa1166229"
+  },
+  {
+    "name": "Industrial For Lease — 122 1800 W, Lindon, UT 84042, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nLocation\nOpen map\nMap\nSatellite\nKeyboard shortcuts",
+    "price": "$3,150 / mo",
+    "sqft": "2,600",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-office-warehouse/usa-122-1800-w-lindon-ut-84042-usa/usa1166230"
+  },
+  {
+    "name": "Land For sale — 900 S 1750 W, Springville, UT 84663, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "7",
+    "brokers": "Jarrod Hunt",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/utah-food-bank-land/usa-900-s-1750-w-springville-ut-84663-usa/usa1135927"
+  },
+  {
+    "name": "Office For Lease — 4625 Lake Park Blvd, West Valley City, UT 84120, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24 / year",
+    "sqft": "29,115",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Brandon Fugal",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lake-park-office/usa-4625-lake-park-blvd-west-valley-city-ut-84120-usa/usa1165650"
+  },
+  {
+    "name": "Land For sale — 4000 N Highway 73, Eagle Mountain, UT, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "23",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pole-canyon-land-for-sale/usa-4000-n-highway-73-eagle-mountain-ut-usa/usa1152014"
+  },
+  {
+    "name": "Land For sale — 2098 - 2170 E Hudson Cir, Tooele, UT 84074, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Development\nRelated Documents",
+    "price": "",
+    "sqft": "",
+    "acres": "67.80",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lakeview-commerce-center-land-for-sale/usa-2098-2170-e-hudson-cir-tooele-ut-84074-usa/usa1150989"
+  },
+  {
+    "name": "Industrial For Lease — 631 N 1200 W, Orem, UT 84057, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.16 / SF",
+    "sqft": "3,460",
+    "acres": "",
+    "brokers": "Spencer Croshaw",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/legacy-plaza-showroomwarehouse/usa-631-n-1200-w-orem-ut-84057-usa/usa1156776"
+  },
+  {
+    "name": "Office For Lease — 1875 State St, Orem, UT 84097, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$21 / year",
+    "sqft": "5,281",
+    "acres": "",
+    "brokers": "Dan Ford",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/central-park-west-for-lease/usa-1875-state-st-orem-ut-84097-usa/usa1110411"
+  },
+  {
+    "name": "Industrial For Lease — 2607 Decker Lake Blvd, West Valley City, UT 84119, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "48,927",
+    "acres": "",
+    "brokers": "Chris Kirk; Brandon Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/patrick-henry-flex-space-available/usa-2607-decker-lake-blvd-west-valley-city-ut-84119-usa/usa1141042"
+  },
+  {
+    "name": "Office For Lease — 1172 700 N, Lindon, UT 84042, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24 / year",
+    "sqft": "831",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-office-building-for-lease/usa-1172-700-n-lindon-ut-84042-usa/usa1156429"
+  },
+  {
+    "name": "Land For Lease — 1035 W Harts Dr, American Fork, UT 84003, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "Retail\nRelated Documents",
+    "price": "",
+    "sqft": "",
+    "acres": "1.07",
+    "brokers": "Tyson Moore; Dan Moore; Rob Moore",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1035-w-harts-dr-for-lease/usa-1035-w-harts-dr-american-fork-ut-84003-usa/usa1156415"
+  },
+  {
+    "name": "Office For Sublease — 5202 W Douglas Corrigan Way, Salt Lake City, UT 84116, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$15 / SF",
+    "sqft": "23,876",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/wingcrest-campus-south-building-for-sublease/usa-5202-w-douglas-corrigan-way-salt-lake-city-ut-84116-usa/usa1156434"
+  },
+  {
+    "name": "Industrial For Lease — 864 S 490 W, Pleasant Grove, UT 84062, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1.35",
+    "sqft": "7,130",
+    "acres": "",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/grove-business-park-for-lease/usa-864-s-490-w-pleasant-grove-ut-84062-usa/usa1156431"
+  },
+  {
+    "name": "Office For Lease — 2250 Parkway Blvd, Salt Lake City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "31,484",
+    "acres": "",
+    "brokers": "Chris Kirk; Brandon Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/franklin-covey-washington/usa-2250-parkway-blvd-salt-lake-city-ut-84119-usa/usa1156399"
+  },
+  {
+    "name": "Office For Lease — 2250 Parkway Blvd, Salt Lake City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "13,154",
+    "acres": "",
+    "brokers": "Chris Kirk; Brandon Fugal",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/franklin-covey-jefferson/usa-2250-parkway-blvd-salt-lake-city-ut-84119-usa/usa1156464"
+  },
+  {
+    "name": "Office For Sublease — 315 E 1200 S, Orem, UT 84058, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$900",
+    "sqft": "650",
+    "acres": "",
+    "brokers": "Wyatt McRaney; Justin Irvine; James Yeates",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/safford-suite-102-for-sublease/usa-315-e-1200-s-orem-ut-84058-usa/usa1156463"
+  },
+  {
+    "name": "Office For Lease — 701 Timpanogos Pkwy, Orem, UT 84097, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "106,232",
+    "acres": "",
+    "brokers": "James Bullington; Josh Martin; Brandon Huntsman; Brandon Fugal",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/canyon-park-tech-center-for-lease/usa-701-timpanogos-pkwy-orem-ut-84097-usa/usa1155849"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 15897 S Axia Dr, Herriman, UT 84065, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "232,708",
+    "acres": "18.08",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "15",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/axia-business-park/usa-15897-s-axia-dr-herriman-ut-84065-usa/usa1156609"
+  },
+  {
+    "name": "Industrial For Lease — 2181 California Ave, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "14,113",
+    "acres": "",
+    "brokers": "Andy Blunt; Jarrod Hunt",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/california-ave-warehouse/usa-2181-california-ave-salt-lake-city-ut-84104-usa/usa1155885"
+  },
+  {
+    "name": "Industrial For Lease — 1756 S 4250 W, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$0.80",
+    "sqft": "24,000",
+    "acres": "",
+    "brokers": "Andy Blunt; Jarrod Hunt",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/sugarhouse-moving-and-storage/usa-1756-s-4250-w-salt-lake-city-ut-84104-usa/usa1155861"
+  },
+  {
+    "name": "Office For Lease — 845 S 220 E, Orem, UT 84058, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$14",
+    "sqft": "960",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/turnberry-office-condo-for-lease/usa-845-s-220-e-orem-ut-84058-usa/usa1156718"
+  },
+  {
+    "name": "Land For Lease — 642 & 670 W 12300 S Draper, UT 84020",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1.80",
+    "brokers": "Orden Yost",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/draper-land-lease/usa-642-670-w-12300-s-draper-ut-84020/usa1096778"
+  },
+  {
+    "name": "Specialty For Lease — 225 S 1250 W, Lindon, UT 84042, USA",
+    "type": "Specialty",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$6,500 / mo",
+    "sqft": "74,052",
+    "acres": "1.70",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/marcomp-land/usa-225-s-1250-w-lindon-ut-84042-usa/usa1163574"
+  },
+  {
+    "name": "Retail For Lease — 9400 South 1000 East, Sandy, UT 84094",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "Power Center\nRelated Documents",
+    "price": "",
+    "sqft": "6,377",
+    "acres": "",
+    "brokers": "Zach Beaudry",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/quarry-bend/usa-9400-south-1000-east-sandy-ut-84094/usa1039123"
+  },
+  {
+    "name": "Office For Lease — Wadsworth Park Dr, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$23.50",
+    "sqft": "3,412",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Brandon Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/65-e-wadsworth/usa-wadsworth-park-dr-draper-ut-84020-usa/usa1163609"
+  },
+  {
+    "name": "Office For Lease — 940 S 2000 W, Springville, UT 84663, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1,950 / mo",
+    "sqft": "870",
+    "acres": "",
+    "brokers": "Dan Ford",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/maple-view-plaza-for-lease/usa-940-s-2000-w-springville-ut-84663-usa/usa1148599"
+  },
+  {
+    "name": "Office For Sublease — 1455 W 2200 S, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$14/SF",
+    "sqft": "10,346",
+    "acres": "",
+    "brokers": "William Riedel",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1455-w-2200-s/usa-1455-w-2200-s-west-valley-city-ut-84119-usa/usa1163723"
+  },
+  {
+    "name": "Industrial For Lease — 1220 Flinders St, Tooele, UT 84074, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.79 / SF",
+    "sqft": "837",
+    "acres": "",
+    "brokers": "Dan Ford; Scott Aders; Jason Dodge",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/tooele-flex-space/usa-1220-flinders-st-tooele-ut-84074-usa/usa1163617"
+  },
+  {
+    "name": "Retail For Lease — 1000 North Main Street Tooele, Utah 84074",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "22,000",
+    "acres": "",
+    "brokers": "Stu Thain; Cameron Simonsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/founders-pointe/usa-1000-north-main-street-tooele-utah-84074/usa1040848"
+  },
+  {
+    "name": "Retail For Lease — 700 E 2100 S, Salt Lake City, UT 84106, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "9,640",
+    "acres": "",
+    "brokers": "Stu Thain",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/sugar-house-retail/usa-700-e-2100-s-salt-lake-city-ut-84106-usa/usa1164393"
+  },
+  {
+    "name": "Retail For Lease — 1563 W State St, Pleasant Grove, UT 84062, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$50 / year",
+    "sqft": "1,500",
+    "acres": "",
+    "brokers": "Dave Runnells",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pg-north-grove-middle-unit/usa-1563-w-state-st-pleasant-grove-ut-84062-usa/usa1164368"
+  },
+  {
+    "name": "Industrial For Sublease — 871 S Auto Mall Dr, American Fork, UT 84003, USA",
+    "type": "Industrial",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$1.25 / SF",
+    "sqft": "16,331",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/american-fork-flex-space/usa-871-s-auto-mall-dr-american-fork-ut-84003-usa/usa1164602"
+  },
+  {
+    "name": "Office For Lease — 75 W. Towne Ridge Pkwy., Sandy, UT 84070",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$29 / year",
+    "sqft": "9,466",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/towne-ridge-center-for-lease/usa-75-w-towne-ridge-pkwy-sandy-ut-84070/usa1038837"
+  },
+  {
+    "name": "Retail For Lease — 5950 S State St, Murray, UT 84107, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "20,000",
+    "acres": "",
+    "brokers": "Stu Thain",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/state-place-west/usa-5950-s-state-st-murray-ut-84107-usa/usa1164654"
+  },
+  {
+    "name": "Industrial For Lease — 500 S 500 W, Lindon, UT 84042, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "44,057",
+    "acres": "",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "19",
+    "year": "1991",
+    "url": "https://www.colliers.com/en/properties/gateway-industrial/usa-500-s-500-w-lindon-ut-84042-usa/usa1134754"
+  },
+  {
+    "name": "Office For Lease — 11240 S River Heights Dr, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / SF",
+    "sqft": "11,428",
+    "acres": "",
+    "brokers": "Brandon Fugal; Andrew Whitworth",
+    "photos": "21",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/district-heights/usa-11240-s-river-heights-dr-south-jordan-ut-84095-usa/usa1164071"
+  },
+  {
+    "name": "Office For Lease — 8 E Broadway, Salt Lake City, UT 84111, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24.50",
+    "sqft": "5,794",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "23",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/judge-building-for-lease/usa-8-e-broadway-salt-lake-city-ut-84111-usa/usa1147419"
+  },
+  {
+    "name": "Retail For Lease — 700 W Antelope Dr Layton, UT 84041",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "25,000",
+    "acres": "",
+    "brokers": "Rich Robins; Zach Beaudry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/harris-plaza/usa-700-w-antelope-dr-layton-ut-84041/usa1101582"
+  },
+  {
+    "name": "Land For sale — 1000 W State Rd Pleasant Grove, UT 84062",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$33.00",
+    "sqft": "",
+    "acres": "2.10",
+    "brokers": "Dan Moore; Rob Moore; Tyson Moore",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/grove-square/usa-1000-w-state-rd-pleasant-grove-ut-84062/usa1103089"
+  },
+  {
+    "name": "Industrial For sale — 1553 W 9000 S, West Jordan, UT 84088, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "113,531",
+    "acres": "8.22",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/walker-edison-building/usa-1553-w-9000-s-west-jordan-ut-84088-usa/usa1149038"
+  },
+  {
+    "name": "Industrial For Lease — 2354 S State St, South Salt Lake, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.25 / mo",
+    "sqft": "10,000",
+    "acres": "3.21",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2354-s-state-street/usa-2354-s-state-st-south-salt-lake-ut-84115-usa/usa1147254"
+  },
+  {
+    "name": "Industrial For Lease — 1750 S 900 W, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nFeatures\nImmediately Available\nConvenient freeway access\nRelated Documents",
+    "price": "$0.95 / mo",
+    "sqft": "6,345",
+    "acres": "3.21",
+    "brokers": "Jeremy Terry; Thomas Freeman; Travis Healey",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1750-south-900-west-unit-d/usa-1750-s-900-w-salt-lake-city-ut-84104-usa/usa1148772"
+  },
+  {
+    "name": "Retail For Lease — 602 S 700 E, Salt Lake City, UT 84102, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "30,000",
+    "acres": "",
+    "brokers": "Mariko Mimnaugh; Stu Thain",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/trolley-square-for-lease/usa-602-s-700-e-salt-lake-city-ut-84102-usa/usa1148395"
+  },
+  {
+    "name": "Retail For Lease — 1351 W 800 N, Orem, UT 84057, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$16.20 / year",
+    "sqft": "5,687",
+    "acres": "",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/orem-retail-flex-unit/usa-1351-w-800-n-orem-ut-84057-usa/usa1163839"
+  },
+  {
+    "name": "Office For Lease — 6321 S Redwood Rd, Taylorsville, UT 84123, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$19 / year",
+    "sqft": "7,673",
+    "acres": "",
+    "brokers": "Dan Ford",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/6321-office-building-for-lease/usa-6321-s-redwood-rd-taylorsville-ut-84123-usa/usa1148902"
+  },
+  {
+    "name": "Office For Lease — 3165 East Millrock Drive, Holladay, UT 84121",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$38 / year",
+    "sqft": "28,164",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millrock-park-west/usa-3165-east-millrock-drive-holladay-ut-84121/usa1128936"
+  },
+  {
+    "name": "Office For Lease — 6510 Millrock Dr, Holladay, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$38 / year",
+    "sqft": "9,293",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millrock-park-east/usa-6510-millrock-dr-holladay-ut-84121-usa/usa1038813"
+  },
+  {
+    "name": "Office For Lease — 201 E Center St, Provo, UT 84606, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$18",
+    "sqft": "3,376",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/altabank-provo/usa-201-e-center-st-provo-ut-84606-usa/usa1164153"
+  },
+  {
+    "name": "Industrial For Lease — 350 John Glenn Rd Suite 200, Salt Lake City, UT 84116, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "131,334",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Terry; Jeremy Jensen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/i-80-logistics-center-building-2-suite-200/usa-350-john-glenn-rd-suite-200-salt-lake-city-ut-84116-usa/usa1164549"
+  },
+  {
+    "name": "Office For Lease — 10876 S River Front Pkwy, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$29",
+    "sqft": "119,139",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverpark-12-for-lease/usa-10876-s-river-front-pkwy-south-jordan-ut-84095-usa/usa1149393"
+  },
+  {
+    "name": "Office For Lease — 10808 S River Front Pkwy, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$30",
+    "sqft": "19,927",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverpark-14-for-lease/usa-10808-s-river-front-pkwy-south-jordan-ut-84095-usa/usa1149394"
+  },
+  {
+    "name": "Office For Lease — 10653 S River Front Pkwy, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$29",
+    "sqft": "30,665",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverpark-1-for-lease/usa-10653-s-river-front-pkwy-south-jordan-ut-84095-usa/usa1149387"
+  },
+  {
+    "name": "Office For Lease — 154 E Myrtle Ave, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$15 / year",
+    "sqft": "3,600",
+    "acres": "",
+    "brokers": "Orden Yost",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/murray-park-building/usa-154-e-myrtle-ave-murray-ut-84107-usa/usa1126578"
+  },
+  {
+    "name": "Industrial For Lease — 460 W 500 S, Salt Lake City, UT 84101",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "145,000",
+    "acres": "3.21",
+    "brokers": "Jeremy Terry; Skyler Smith",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/flexible-retail-or-industrial-space/usa-460-w-500-s-salt-lake-city-ut-84101/usa1154347"
+  },
+  {
+    "name": "Industrial For Lease — 860 W 14600 S, Bluffdale, UT 84065",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "100,534",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mountain-point-business-center-building-3-for-lease/usa-860-w-14600-s-bluffdale-ut-84065/usa1154257"
+  },
+  {
+    "name": "Office For Lease — 677 E Quality Dr, American Fork, UT 84003, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$22",
+    "sqft": "10,368",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/quality-drive-office-for-lease/usa-677-e-quality-dr-american-fork-ut-84003-usa/usa1154209"
+  },
+  {
+    "name": "Land For sale — 950 S Pioneer Crossing Lehi, UT 84043",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "13.42",
+    "brokers": "Stu Thain",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lehi-residential-land/usa-950-s-pioneer-crossing-lehi-ut-84043/usa1106775"
+  },
+  {
+    "name": "Office For Lease — 1145 S 800 E Orem, UT 84097",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$28 / year",
+    "sqft": "16,828",
+    "acres": "",
+    "brokers": "Dan Donaldson",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/fibernet-building-d-for-lease/usa-1145-s-800-e-orem-ut-84097/usa1045846"
+  },
+  {
+    "name": "Land For Lease — 1159 N 1200 W Orem, UT 84057",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$13,000 / mo",
+    "sqft": "",
+    "acres": "2.25",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1200-west-land-lease/usa-1159-n-1200-w-orem-ut-84057/usa1077656"
+  },
+  {
+    "name": "Office For Lease — 3702 S State St South Salt Lake, UT 84115",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$29.50 / year",
+    "sqft": "1,596",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Rusty Lugo",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/wasatch-renal-center-suite-115-for-lease/usa-3702-s-state-st-south-salt-lake-ut-84115/usa1106997"
+  },
+  {
+    "name": "Land For sale — 1882 N 2000 W, Clinton, UT 84015, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Mixed Use\nRelated Documents",
+    "price": "",
+    "sqft": "",
+    "acres": "1.20",
+    "brokers": "Stu Thain; Pete Williams",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/clinton-retail-pad/usa-1882-n-2000-w-clinton-ut-84015-usa/usa1111704"
+  },
+  {
+    "name": "Industrial For Sublease — 2322 W 500 N, Springville, UT 84663, USA",
+    "type": "Industrial",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$1.30 / mo",
+    "sqft": "6,150",
+    "acres": "",
+    "brokers": "Mckay Fugal",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/spring-pointe-exchange-building-a-sublease/usa-2322-w-500-n-springville-ut-84663-usa/usa1110898"
+  },
+  {
+    "name": "Industrial For Lease — 3752 S Sierra Vista Way, Provo, UT 84606, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "87,975",
+    "acres": "9.14",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "14",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/new-vista-south-building-3-industrial-space-for-lease/usa-3752-s-sierra-vista-way-provo-ut-84606-usa/usa1111079"
+  },
+  {
+    "name": "Office For Sublease — 5245 Yeager Rd, Salt Lake City, UT 84116, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$15",
+    "sqft": "47,555",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/wingcrest-campus-north-building-for-sublease/usa-5245-yeager-rd-salt-lake-city-ut-84116-usa/usa1112465"
+  },
+  {
+    "name": "Office For Lease — 4444 S 700 E, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17.75 / year",
+    "sqft": "6,622",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/45th-south/usa-4444-s-700-e-murray-ut-84107-usa/usa1112207"
+  },
+  {
+    "name": "Office For Lease — 727 1550 E, Orem, UT 84097, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$19.75",
+    "sqft": "21,508",
+    "acres": "3,000",
+    "brokers": "James Bullington",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/canyon-river-office-park-for-lease/usa-727-1550-e-orem-ut-84097-usa/usa1112034"
+  },
+  {
+    "name": "Industrial For Lease — 3147 S State St, South Salt Lake, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "12,000",
+    "acres": "",
+    "brokers": "Jeffrey Harrison",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/3147-s-state-street/usa-3147-s-state-st-south-salt-lake-ut-84115-usa/usa1113150"
+  },
+  {
+    "name": "Office For Sublease — 2052 W 500 N, Springville, UT 84663, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$87",
+    "sqft": "1,068",
+    "acres": "",
+    "brokers": "Wyatt McRaney",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2052-w-500-n/usa-2052-w-500-n-springville-ut-84663-usa/usa1115431"
+  },
+  {
+    "name": "Office For Lease — 448 W 800 N, Orem, UT 84057, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17 / SF",
+    "sqft": "3,615",
+    "acres": "",
+    "brokers": "Dave Runnells",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pinehurst-retail-center-for-lease/usa-448-w-800-n-orem-ut-84057-usa/usa1115552"
+  },
+  {
+    "name": "Retail For Lease — 800 N Geneva Rd, Vineyard, UT 84057, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "100,000",
+    "acres": "",
+    "brokers": "Tim Simonsen; Mariko Mimnaugh; Jeffrey Harrison",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-forge-at-geneva/usa-800-n-geneva-rd-vineyard-ut-84057-usa/usa1115616"
+  },
+  {
+    "name": "Office For Sublease — 2100 W Pleasant Grove Blvd, American Fork, UT 84003, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$28.50",
+    "sqft": "17,575",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Martin; Brandon Huntsman",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/grove-tower-5th-floor-for-sublease/usa-2100-w-pleasant-grove-blvd-american-fork-ut-84003-usa/usa1109862"
+  },
+  {
+    "name": "Retail For Lease — 2600 South Wildcat Way Woods Cross, UT 84010",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$8.99",
+    "sqft": "2,575",
+    "acres": "",
+    "brokers": "Kelsie Bowler",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/woods-crossing/usa-2600-south-wildcat-way-woods-cross-ut-84010/usa1107675"
+  },
+  {
+    "name": "Land For sale — 500 W Antelope Dr, Layton, UT 84041, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1.30",
+    "brokers": "Tim Simonsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/clearfield-pad/usa-500-w-antelope-dr-layton-ut-84041-usa/usa1114914"
+  },
+  {
+    "name": "Land For sale — 6000 Eagle Mountain Blvd, Eagle Mountain, UT 84005, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "160",
+    "brokers": "Dan Ford",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/rush-creek/usa-6000-eagle-mountain-blvd-eagle-mountain-ut-84005-usa/usa1114547"
+  },
+  {
+    "name": "Office For Lease — 145 W 200 N, Provo, UT 84601, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$29.50",
+    "sqft": "37,011",
+    "acres": "",
+    "brokers": "Brandon Fugal; John Monson; Spencer Croshaw",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/freedom-commons/usa-145-w-200-n-provo-ut-84601-usa/usa1061329"
+  },
+  {
+    "name": "Office For Sublease — 10542 S Jordan Parkway South Jordan, UT 84095",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$21 / year",
+    "sqft": "11,838",
+    "acres": "",
+    "brokers": "Peggy Garcia",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/vibe-parkway-sublease/usa-10542-s-jordan-parkway-south-jordan-ut-84095/usa1081007"
+  },
+  {
+    "name": "Retail For Lease — 200 N Freedom Blvd Provo, UT 84601",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$27 / year",
+    "sqft": "4,353",
+    "acres": "",
+    "brokers": "Spencer Croshaw",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/freedom-commons-retail/usa-200-n-freedom-blvd-provo-ut-84601/usa1081110"
+  },
+  {
+    "name": "Office For Sublease — 3400 W Mayflower Ave Lehi, UT 84043",
+    "type": "Office",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$29.50 / year",
+    "sqft": "100,000",
+    "acres": "",
+    "brokers": "John Petersen",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/younique-office-building/usa-3400-w-mayflower-ave-lehi-ut-84043/usa1075121"
+  },
+  {
+    "name": "Office For Lease — 750 Technology Way, Orem, UT 84097, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$400",
+    "sqft": "496,091",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin; James Bullington; Brandon Fugal",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/canyon-park-technology-center-the-nest-for-lease/usa-750-technology-way-orem-ut-84097-usa/usa1077245"
+  },
+  {
+    "name": "Land For sale — Harvest Hills Blvd and Mountain View Corridor Saratoga Springs, UT 84043",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1.77",
+    "brokers": "Tim Simonsen; Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/wild-flower/usa-harvest-hills-blvd-and-mountain-view-corridor-saratoga-springs-ut-84043/usa1076497"
+  },
+  {
+    "name": "Office For Lease — 175 S Main St Salt Lake City, UT 84111",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "28,922",
+    "acres": "",
+    "brokers": "Chris Kirk; Rusty Lugo",
+    "photos": "15",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/walker-center-for-lease/usa-175-s-main-st-salt-lake-city-ut-84111/usa1078591"
+  },
+  {
+    "name": "Retail For Lease — 1675 W Redstone Center Park City, UT 84060",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "13,899",
+    "acres": "",
+    "brokers": "Zach Beaudry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/redstone-plaza/usa-1675-w-redstone-center-park-city-ut-84060/usa1082460"
+  },
+  {
+    "name": "Retail For Lease — 9 Exchange Place Salt Lake City, UT 84111",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$8.00",
+    "sqft": "2,400",
+    "acres": "",
+    "brokers": "Mariko Mimnaugh",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/boston-building-retail-space/usa-9-exchange-place-salt-lake-city-ut-84111/usa1083387"
+  },
+  {
+    "name": "Office For Lease — 151 E 1700 S, Provo, UT 84606, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18 / year",
+    "sqft": "20,000",
+    "acres": "3,000",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/east-bay/usa-151-e-1700-s-provo-ut-84606-usa/usa1063959"
+  },
+  {
+    "name": "Land For Lease — 3700 N University Avenue (SWC) Provo, UT 84604",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1.53",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/university-avenue-retail/usa-3700-n-university-avenue-swc-provo-ut-84604/usa1079290"
+  },
+  {
+    "name": "Office For Lease — 3355 N University Ave Provo, UT 84604",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$20.05 / year",
+    "sqft": "2,199",
+    "acres": "3,000",
+    "brokers": "John Monson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/hartford-building/usa-3355-n-university-ave-provo-ut-84604/usa1079574"
+  },
+  {
+    "name": "Office For Lease — 13221 Tree Sparrow Dr, Riverton, UT 84096, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / year",
+    "sqft": "6,876",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mountain-view-village-building-r/usa-13221-tree-sparrow-dr-riverton-ut-84096-usa/usa1128955"
+  },
+  {
+    "name": "Industrial For Lease — 751 W 1000 N Spanish Fork, UT 84660",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$0.94 / SF",
+    "sqft": "5,985",
+    "acres": "",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mullet-industrial-park-buildings-lease/usa-751-w-1000-n-spanish-fork-ut-84660/usa1087807"
+  },
+  {
+    "name": "Office For Lease — 4424 S 700 E, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$17.75 / year",
+    "sqft": "7,282",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/45th-south-for-lease/usa-4424-s-700-e-murray-ut-84107-usa/usa1129034"
+  },
+  {
+    "name": "Industrial For Lease — 175 W 1300 S Salt Lake City, UT 84115",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$0.70 / SF",
+    "sqft": "117,000",
+    "acres": "3.21",
+    "brokers": "Rusty Bollow; Bobby Stevens",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/175-w-1300-s/usa-175-w-1300-s-salt-lake-city-ut-84115/usa1093149"
+  },
+  {
+    "name": "Retail For Lease — 541 S 500 E St, American Fork, UT 84003, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$40 / SF",
+    "sqft": "1,389",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/raised-donuts-for-lease/usa-541-s-500-e-st-american-fork-ut-84003-usa/usa1126998"
+  },
+  {
+    "name": "Office For Lease — 10975 Sterling View Dr, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$22.50 / year",
+    "sqft": "69,686",
+    "acres": "",
+    "brokers": "Rusty Lugo",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/professional-office-building-for-lease/usa-10975-sterling-view-dr-south-jordan-ut-84095-usa/usa1124345"
+  },
+  {
+    "name": "Retail For Lease — 7800 S Redwood Rd, West Jordan, UT 84088, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$3.50",
+    "sqft": "10,080",
+    "acres": "",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/independence-square-retail-for-lease/usa-7800-s-redwood-rd-west-jordan-ut-84088-usa/usa1124350"
+  },
+  {
+    "name": "Office For Sublease — 6440 Millrock Dr, Holladay, UT 84121, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$29",
+    "sqft": "8,467",
+    "acres": "",
+    "brokers": "Vic Galanis; Travis Yates; Alisha Knapp",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millrock-park-north-for-sublease/usa-6440-millrock-dr-holladay-ut-84121-usa/usa1123328"
+  },
+  {
+    "name": "Office For Lease — W Innovation Way, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$33 / year",
+    "sqft": "29,219",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/innovation-pointe-i/usa-w-innovation-way-lehi-ut-84043-usa/usa1123885"
+  },
+  {
+    "name": "Industrial For Lease — 652 S Lakeview Pkwy, Provo, UT 84601, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$0.95",
+    "sqft": "24,000",
+    "acres": "",
+    "brokers": "Eric Larsen",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lakeview-parkway/usa-652-s-lakeview-pkwy-provo-ut-84601-usa/usa1123694"
+  },
+  {
+    "name": "Land For sale — 51 N Redwood Rd, Saratoga Springs, UT 84045, USA",
+    "type": "Land",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "7.42",
+    "brokers": "Dan Ford",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/redwood-road-commercial-for-sale/usa-51-n-redwood-rd-saratoga-springs-ut-84045-usa/usa1130966"
+  },
+  {
+    "name": "Office For Lease — 13693 S 200 W, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$29.50 / SF",
+    "sqft": "40,450",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/136-center-for-lease/usa-13693-s-200-w-draper-ut-84020-usa/usa1131405"
+  },
+  {
+    "name": "Industrial For Sublease — 12608 S 125 W, Draper, UT 84020, USA",
+    "type": "Industrial",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "Flex / Light\nFeatures",
+    "price": "$1.33 / mo",
+    "sqft": "4,294",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/nielsen-industrial-for-sublease/usa-12608-s-125-w-draper-ut-84020-usa/usa1131410"
+  },
+  {
+    "name": "Industrial For Lease — 1275 W 2240 S, West Valley City, UT 84119, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$0.90 / mo",
+    "sqft": "38,227",
+    "acres": "3.21",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/metro-business-park-building-o/usa-1275-w-2240-s-west-valley-city-ut-84119-usa/usa1131448"
+  },
+  {
+    "name": "Office For Lease — 1242 2320 S, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$9",
+    "sqft": "4,645",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/metro-business-park-building-v/usa-1242-2320-s-west-valley-city-ut-84119-usa/usa1131451"
+  },
+  {
+    "name": "Office For Lease — 2889 Ashton Blvd, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$24.00",
+    "sqft": "5,066",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/uvu-lehi-campus-2/usa-2889-ashton-blvd-lehi-ut-84043-usa/usa1120069"
+  },
+  {
+    "name": "Retail For Sublease — 1022 N Redwood Rd, Saratoga Springs, UT 84045, USA",
+    "type": "Retail",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$28.50 / year",
+    "sqft": "2,100",
+    "acres": "",
+    "brokers": "",
+    "photos": "14",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/spa-trouve-sublease/usa-1022-n-redwood-rd-saratoga-springs-ut-84045-usa/usa1130380"
+  },
+  {
+    "name": "Land For Lease — 6000 S 3500 W, Clinton, UT 84067, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "2,200",
+    "acres": "7.50",
+    "brokers": "Zach Beaudry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/homestead-pavillion/usa-6000-s-3500-w-clinton-ut-84067-usa/usa1129563"
+  },
+  {
+    "name": "Land For sale — 608 E Split Rock Dr, Eagle Mountain, UT 84043, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,709,294.40",
+    "sqft": "",
+    "acres": "2.18",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/split-rock-drive-land-for-sale/usa-608-e-split-rock-dr-eagle-mountain-ut-84043-usa/usa1130552"
+  },
+  {
+    "name": "Office For Lease — 6550 Millrock Dr, Holladay, UT 84121, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$38",
+    "sqft": "22,051",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millrock-park-south/usa-6550-millrock-dr-holladay-ut-84121-usa/usa1130426"
+  },
+  {
+    "name": "Office For Lease — 4393 Riverboat Rd, Taylorsville, UT 84123, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "21,007",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-riverboat/usa-4393-riverboat-rd-taylorsville-ut-84123-usa/usa1130334"
+  },
+  {
+    "name": "Industrial For Lease — 333 Millpond Dr, Lehi, UT 84043, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.35 / mo",
+    "sqft": "6,505",
+    "acres": "",
+    "brokers": "Dan Donaldson; James Bullington",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/unit-2-for-lease/usa-333-millpond-dr-lehi-ut-84043-usa/usa1129747"
+  },
+  {
+    "name": "Office For Lease — 360 S Technology Crt, Lindon, UT 84042, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$18",
+    "sqft": "12,000",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/one-lindon-center-office-for-lease/usa-360-s-technology-crt-lindon-ut-84042-usa/usa1129875"
+  },
+  {
+    "name": "Office For Lease — 860 Levoy Dr, Taylorsville, UT 84123, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "82,179",
+    "acres": "",
+    "brokers": "Rusty Lugo",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/modern-lab-ready-office-space-w-transit-access-premium-amenities-for-lease/usa-860-levoy-dr-taylorsville-ut-84123-usa/usa1129878"
+  },
+  {
+    "name": "Office For Lease — 3544 Lincoln Ave, Ogden, UT 84401, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$16.80 / year",
+    "sqft": "619",
+    "acres": "",
+    "brokers": "Don Enlow; Marcy Pitman",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lincoln-place-3544-east-suite-b/usa-3544-lincoln-ave-ogden-ut-84401-usa/usa1123047"
+  },
+  {
+    "name": "Land For Sale and Lease — 1018 S 1300 W, Pleasant Grove, UT 84062, USA",
+    "type": "Land",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "2.62",
+    "brokers": "Jeffrey Harrison; Zach Beaudry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pleasant-grove-retail-pad/usa-1018-s-1300-w-pleasant-grove-ut-84062-usa/usa1123042"
+  },
+  {
+    "name": "Retail For Lease — 5069 13400 S, Riverton, UT 84096, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "Shopping Center\nRelated Documents",
+    "price": "$30 / year",
+    "sqft": "1,650",
+    "acres": "",
+    "brokers": "Andrew Whitworth",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/monarch-meadows-shopping-center/usa-5069-13400-s-riverton-ut-84096-usa/usa1162875"
+  },
+  {
+    "name": "Office For Lease — 251 W River Park Dr, Provo, UT 84604, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$23.75 / SF",
+    "sqft": "39,045",
+    "acres": "3,000",
+    "brokers": "James Bullington",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/former-provo-corporate-headquarters/usa-251-w-river-park-dr-provo-ut-84604-usa/usa1162677"
+  },
+  {
+    "name": "Industrial For Lease — 431 W 1500 S, Salt Lake City, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "7,200",
+    "acres": "3.21",
+    "brokers": "Jeremy Terry; Skyler Smith",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/431-west-1500-south/usa-431-w-1500-s-salt-lake-city-ut-84115-usa/usa1162695"
+  },
+  {
+    "name": "Retail For Sublease — 2120 Triumph Blvd, Lehi, UT 84043, USA",
+    "type": "Retail",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$25 / year",
+    "sqft": "3,048",
+    "acres": "",
+    "brokers": "Wyatt McRaney",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/7-eleven-sublease/usa-2120-triumph-blvd-lehi-ut-84043-usa/usa1163221"
+  },
+  {
+    "name": "Retail For Lease — 713 E 800 N, Spanish Fork, UT 84660, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$55 / year",
+    "sqft": "2,400",
+    "acres": "",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/713-e-800-n-spanish-fork-utah-84660/usa-713-e-800-n-spanish-fork-ut-84660-usa/usa1163186"
+  },
+  {
+    "name": "Industrial For Lease — 1950 N 2200 W, Salt Lake City, UT 84116, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "",
+    "sqft": "30,459",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/northpoint-industrial-building-1/usa-1950-n-2200-w-salt-lake-city-ut-84116-usa/usa1162523"
+  },
+  {
+    "name": "Industrial For Lease — 2137 Tracy Hall Pkwy, Provo, UT 84606, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.35 / mo",
+    "sqft": "5,035",
+    "acres": "",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/tracy-hall-parkway-building/usa-2137-tracy-hall-pkwy-provo-ut-84606-usa/usa1163019"
+  },
+  {
+    "name": "Industrial For Lease — 3070 W Directors Row, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "70,160",
+    "acres": "",
+    "brokers": "Jarrod Hunt; Andy Blunt",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/3070-west-directors-row-manufacturing/usa-3070-w-directors-row-salt-lake-city-ut-84104-usa/usa1148897"
+  },
+  {
+    "name": "Office For Lease — 262 N University Ave, Farmington, UT 84025, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / SF",
+    "sqft": "35,194",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/station-park-building-x/usa-262-n-university-ave-farmington-ut-84025-usa/usa1162347"
+  },
+  {
+    "name": "Office For Lease — 85 E 9400 S, Sandy, UT 84070, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$26 / SF",
+    "sqft": "7,660",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/jordan-commons-north-building/usa-85-e-9400-s-sandy-ut-84070-usa/usa1162416"
+  },
+  {
+    "name": "Office For Lease — 9350 150 E, Sandy, UT 84070, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$28 / SF",
+    "sqft": "4,000",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/jordan-commons-tower/usa-9350-150-e-sandy-ut-84070-usa/usa1162417"
+  },
+  {
+    "name": "Industrial For Lease — 1475 W Center St Suite 100, North Salt Lake, UT 84054, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "$0.98 / SF",
+    "sqft": "7,952",
+    "acres": "",
+    "brokers": "Jeremy Terry; Thomas Freeman; Travis Healey; Jeremy Jensen",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1475-w-center-street/usa-1475-w-center-st-suite-100-north-salt-lake-ut-84054-usa/usa1165280"
+  },
+  {
+    "name": "Office For Sublease — 3300 Triumph Blvd, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$23.75",
+    "sqft": "11,529",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/traverse-ridge-center-iii-for-sublease/usa-3300-triumph-blvd-lehi-ut-84043-usa/usa1151186"
+  },
+  {
+    "name": "Office For Lease — 1557 W Innovation Way, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$33",
+    "sqft": "6,935",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/innovation-pointe-2/usa-1557-w-innovation-way-lehi-ut-84043-usa/usa1165669"
+  },
+  {
+    "name": "Office For Lease — 268 W 400 S, Salt Lake City, UT 84101, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$26",
+    "sqft": "6,569",
+    "acres": "",
+    "brokers": "William Riedel",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/268-w-400-s/usa-268-w-400-s-salt-lake-city-ut-84101-usa/usa1165697"
+  },
+  {
+    "name": "Retail For Lease — 2100 North 3600 West (NWC) Lehi, Utah 84043",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "58,854",
+    "acres": "4",
+    "brokers": "Zach Beaudry",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/holbrook-farms/usa-2100-north-3600-west-nwc-lehi-utah-84043/usa1055381"
+  },
+  {
+    "name": "Retail For Lease — 689 N Redwood Rd, North Salt Lake, UT 84054, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$6.75",
+    "sqft": "1,072",
+    "acres": "",
+    "brokers": "Jeffrey Harrison; Zach Beaudry",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/foxboro-marketplace/usa-689-n-redwood-rd-north-salt-lake-ut-84054-usa/usa1165150"
+  },
+  {
+    "name": "Industrial For sale — 46 S Orange St, Salt Lake City, UT 84116, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "44,700",
+    "acres": "4.39",
+    "brokers": "Rusty Bollow; Bobby Stevens; Ethan Wallace",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/46-s-orange-street/usa-46-s-orange-st-salt-lake-city-ut-84116-usa/usa1163503"
+  },
+  {
+    "name": "Office For Sublease — 2100 W Pleasant Grove Blvd, Pleasant Grove, UT 84062, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1,500",
+    "sqft": "831",
+    "acres": "",
+    "brokers": "Cameron Fairbanks; Justin Irvine",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/valley-grove-office-suite-for-sublease/usa-2100-w-pleasant-grove-blvd-pleasant-grove-ut-84062-usa/usa1164854"
+  },
+  {
+    "name": "Office For Lease — 5323 Woodrow St, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$25 / year",
+    "sqft": "14,343",
+    "acres": "",
+    "brokers": "Travis Yates; Alisha Knapp",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mountain-medical-arts/usa-5323-woodrow-st-murray-ut-84107-usa/usa1164856"
+  },
+  {
+    "name": "Office For Lease — 13947 Minuteman Dr, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$27.50 / year",
+    "sqft": "9,813",
+    "acres": "",
+    "brokers": "Brandon Fugal; Angela Kroneberger; Josh Smith",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/minuteman-ii-for-lease/usa-13947-minuteman-dr-draper-ut-84020-usa/usa1133639"
+  },
+  {
+    "name": "Office For Lease — 10813 S River Front Pkwy, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$29 / year",
+    "sqft": "27,217",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverpark-4-for-lease/usa-10813-s-river-front-pkwy-south-jordan-ut-84095-usa/usa1149389"
+  },
+  {
+    "name": "Retail For Lease — 2100 State St, Salt Lake City, UT 84115, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$85,000",
+    "sqft": "2,675",
+    "acres": "0.26",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2040-south-state-street/usa-2100-state-st-salt-lake-city-ut-84115-usa/usa1109404"
+  },
+  {
+    "name": "Retail For Lease — 1305 E 3205 S, Millcreek, UT 84106, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "2,000",
+    "acres": "",
+    "brokers": "Mariko Mimnaugh",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millcreek-retail/usa-1305-e-3205-s-millcreek-ut-84106-usa/usa1164222"
+  },
+  {
+    "name": "Industrial For Lease — 539 Pickett Cir, Salt Lake City, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.25 / SF",
+    "sqft": "5,000",
+    "acres": "3.21",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/539-pickett-circle-suite-200-400/usa-539-pickett-cir-salt-lake-city-ut-84115-usa/usa1156657"
+  },
+  {
+    "name": "Land For Lease — 1178 S 500 W, Salt Lake City, UT 84101, USA",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "6,651",
+    "acres": "2.78",
+    "brokers": "Brad Foulger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/500-west-land-lease/usa-1178-s-500-w-salt-lake-city-ut-84101-usa/usa1163502"
+  },
+  {
+    "name": "Office For Lease — 172 N E Promontory, Farmington, UT 84025, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / year",
+    "sqft": "24,750",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/station-park-bldg-j-for-lease/usa-172-n-e-promontory-farmington-ut-84025-usa/usa1148503"
+  },
+  {
+    "name": "Office For Lease — 1996 E 6400 S, Murray, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$21.50 / year",
+    "sqft": "6,623",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Jared Booth; Gwen Knight",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/cottonwood-crest-for-lease/usa-1996-e-6400-s-murray-ut-84121-usa/usa1148905"
+  },
+  {
+    "name": "Office For Lease — 344 W 13800 S Draper, UT 84020",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$28.50",
+    "sqft": "21,322",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/irvine-office-park/usa-344-w-13800-s-draper-ut-84020/usa1118712"
+  },
+  {
+    "name": "Retail For Lease — 276 S 5600 W Salt Lake City, UT 84104",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$7.24",
+    "sqft": "22,000",
+    "acres": "",
+    "brokers": "Steve Bowler; Don Enlow; Marcy Pitman; Kelsie Bowler",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/rc-willey-commons/usa-276-s-5600-w-salt-lake-city-ut-84104/usa1083031"
+  },
+  {
+    "name": "Office For Lease — 350 S 520 W, Lindon, UT 84042, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18.50 / year",
+    "sqft": "7,972",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-tech-center/usa-350-s-520-w-lindon-ut-84042-usa/usa1127092"
+  },
+  {
+    "name": "Office For Lease — 355 S 520 W Lindon, UT 84042",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18.50 / year",
+    "sqft": "16,811",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-tech-center/usa-355-s-520-w-lindon-ut-84042/usa1071543"
+  },
+  {
+    "name": "Office For Lease — 12894 Pony Express Rd, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$22.50",
+    "sqft": "6,814",
+    "acres": "",
+    "brokers": "Peggy Garcia; Victoria Garcia",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pony-express/usa-12894-pony-express-rd-draper-ut-84020-usa/usa1164613"
+  },
+  {
+    "name": "Industrial For Lease — 2601 Mountain Vista Pkwy, Provo, UT 84606, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1.35 / mo",
+    "sqft": "2,927",
+    "acres": "",
+    "brokers": "Dan Donaldson",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ironworks-unit-c/usa-2601-mountain-vista-pkwy-provo-ut-84606-usa/usa1163978"
+  },
+  {
+    "name": "Office For Lease — 286 S 200 W, Farmington, UT 84025, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$26 / year",
+    "sqft": "4,166",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/farmington-tech/usa-286-s-200-w-farmington-ut-84025-usa/usa1163982"
+  },
+  {
+    "name": "Office For Lease — 59 W 900 N, Springville, UT 84663, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$21 / year",
+    "sqft": "11,212",
+    "acres": "",
+    "brokers": "Spencer Croshaw",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/springville-office/usa-59-w-900-n-springville-ut-84663-usa/usa1163972"
+  },
+  {
+    "name": "Retail For Lease — 1045 S State St, Salt Lake City, UT 84111, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$24.45 / year",
+    "sqft": "19,632",
+    "acres": "",
+    "brokers": "William Riedel",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1045-s-state-luxury-automotive-showroom-downtown/usa-1045-s-state-st-salt-lake-city-ut-84111-usa/usa1164013"
+  },
+  {
+    "name": "Office For Lease — 7440 S Creek Rd Sandy, UT 84093",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$28.50 / year",
+    "sqft": "9,843",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/creek-road-place-for-lease/usa-7440-s-creek-rd-sandy-ut-84093/usa1098895"
+  },
+  {
+    "name": "Retail For sale — Sage Hills Dr & W Cedar Fort Rd Cedar Valley, UT 84013",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": ",",
+    "acres": "1.77",
+    "brokers": "Tim Simonsen",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/wildflower-south/usa-sage-hills-dr-w-cedar-fort-rd-cedar-valley-ut-84013/usa1095556"
+  },
+  {
+    "name": "Office For Lease — 13937 S Sprague Ln Draper, UT 84020",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$29.50 / year",
+    "sqft": "9,242",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/minuteman-iv/usa-13937-s-sprague-ln-draper-ut-84020/usa1094932"
+  },
+  {
+    "name": "Land For Lease — 3400 N University Ave Provo, UT 84604",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "150,000",
+    "acres": "2.35",
+    "brokers": "John Monson; Spencer Croshaw",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/courtyard-at-jamestown-land/usa-3400-n-university-ave-provo-ut-84604/usa1094257"
+  },
+  {
+    "name": "Retail For Lease — 5283 S State St Murray, UT 84107",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "3,500",
+    "acres": "",
+    "brokers": "Cameron Simonsen; Stu Thain; Lori Coburn",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-pointe-53rd/usa-5283-s-state-st-murray-ut-84107/usa1094568"
+  },
+  {
+    "name": "Land For Lease — 7186 W Gates Avenue Magna, UT 84044",
+    "type": "Land",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "7.48",
+    "brokers": "Stu Thain; Kent Kohlhase",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/maverik-excess-land-all-utah-excess-land/usa-7186-w-gates-avenue-magna-ut-84044/usa1094443"
+  },
+  {
+    "name": "Retail For Lease — 700 West Riverdale Road Riverdale, UT 84405",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "6,000",
+    "acres": "",
+    "brokers": "Stu Thain; Brad Foulger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-crossing/usa-700-west-riverdale-road-riverdale-ut-84405/usa1063400"
+  },
+  {
+    "name": "Retail For Lease — 1238-1748 E. 3500 N., Lehi, UT 84043",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "Neighborhood Center\nBuilding Class\nClass A\nRelated Documents",
+    "price": "",
+    "sqft": "14,300",
+    "acres": "",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/center-pointe-lehi/usa-1238-1748-e-3500-n-lehi-ut-84043/usa1038981"
+  },
+  {
+    "name": "Retail For Lease — 11400 South State Street (NWC), Sandy, UT 84020",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "Power Center\nRelated Documents",
+    "price": "",
+    "sqft": "1,550",
+    "acres": "",
+    "brokers": "Stu Thain; Cameron Simonsen",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/one-fourteen-for-lease/usa-11400-south-state-street-nwc-sandy-ut-84020/usa1039176"
+  },
+  {
+    "name": "Retail For Lease — 7000 Park Centre Dr, Cottonwood Heights, UT 84121, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$134,657",
+    "sqft": "3,631",
+    "acres": "",
+    "brokers": "Cameron Simonsen; Stu Thain",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/park-centre/usa-7000-park-centre-dr-cottonwood-heights-ut-84121-usa/usa1039173"
+  },
+  {
+    "name": "Office For Lease — 560 S 300 E Salt Lake City , UT 84111",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18.50 / year",
+    "sqft": "4,732",
+    "acres": "",
+    "brokers": "Rusty Lugo",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/560-s-300-e/usa-560-s-300-e-salt-lake-city-ut-84111/usa1070582"
+  },
+  {
+    "name": "Industrial For Lease — 675 Commerce Park Dr, Midvale, UT 84047, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$22 / year",
+    "sqft": "12,384",
+    "acres": "",
+    "brokers": "Dan Moore; Rob Moore",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/tanner-glass-hardware-for-lease/usa-675-commerce-park-dr-midvale-ut-84047-usa/usa1138285"
+  },
+  {
+    "name": "Industrial For Lease — 1790 S 5200 W Unit 1910, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "76,966",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/landmark-iv-for-lease/usa-1790-s-5200-w-unit-1910-salt-lake-city-ut-84104-usa/usa1137060"
+  },
+  {
+    "name": "Land For sale — Pine Hollow Dr, Utah 84032, USA",
+    "type": "Land",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "130.50",
+    "brokers": "Brad Foulger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pine-hollow-estates-for-sale/usa-pine-hollow-dr-utah-84032-usa/usa1138105"
+  },
+  {
+    "name": "Office For Sublease — 650 S 500 W, Salt Lake City, UT 84101, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "61,206",
+    "acres": "",
+    "brokers": "Chris Kirk",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industry-sublease/usa-650-s-500-w-salt-lake-city-ut-84101-usa/usa1137538"
+  },
+  {
+    "name": "Industrial For Lease — 8535 700 W, Sandy, UT 84070, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$3,550",
+    "sqft": "2,890",
+    "acres": "",
+    "brokers": "Dave Muir",
+    "photos": "",
+    "year": "2000",
+    "url": "https://www.colliers.com/en/properties/high-image-south-valley-officewarehouse-for-lease/usa-8535-700-w-sandy-ut-84070-usa/usa1137673"
+  },
+  {
+    "name": "Office For Lease — 4282 S 1650 W, Ogden, UT 84405, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "13,602",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Terry; Jeremy Jensen",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/kemp-gateway-center-for-lease/usa-4282-s-1650-w-ogden-ut-84405-usa/usa1137965"
+  },
+  {
+    "name": "Land For sale — Wanderer Ln, Grantsville, UT 84029, USA",
+    "type": "Land",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "83.40",
+    "brokers": "Don Enlow; Marcy Pitman; Jeremy Jensen; Skyler Smith",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ventana-deseret/usa-wanderer-ln-grantsville-ut-84029-usa/usa1137973"
+  },
+  {
+    "name": "Land For sale — Eagle Mountain, UT 84013, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "1,208",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Terry; Jeremy Jensen",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/firefly-business-park-land-for-sale-bts-and-speculative-development-opportunity/usa-eagle-mountain-ut-84013-usa/usa1137914"
+  },
+  {
+    "name": "Industrial For Lease — 1116 W 500 S, West Bountiful, UT 84087, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "$13.60 / year",
+    "sqft": "750",
+    "acres": "",
+    "brokers": "Dan Donaldson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/west-bountiful-office-for-lease/usa-1116-w-500-s-west-bountiful-ut-84087-usa/usa1146228"
+  },
+  {
+    "name": "Office For Lease — 13907 Minuteman Dr, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$33 / year",
+    "sqft": "8,657",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/minuteman-office-plaza-v/usa-13907-minuteman-dr-draper-ut-84020-usa/usa1145592"
+  },
+  {
+    "name": "Office For Lease — 7730 Union Park Ave, Midvale, UT 84047, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$27.50",
+    "sqft": "40,000",
+    "acres": "",
+    "brokers": "Travis Yates; Tyler Broussard",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/union-heights-for-lease/usa-7730-union-park-ave-midvale-ut-84047-usa/usa1145660"
+  },
+  {
+    "name": "Industrial For Lease — 125 N 400 W Unit B, North Salt Lake, UT 84054, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1.20",
+    "sqft": "6,250",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Jensen; Jeremy Terry",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/unit-b/usa-125-n-400-w-unit-b-north-salt-lake-ut-84054-usa/usa1145661"
+  },
+  {
+    "name": "Office For Lease — 1798 N State St, Orem, UT 84057, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$25",
+    "sqft": "4,168",
+    "acres": "",
+    "brokers": "Josh Martin; Brandon Huntsman",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/hoyal-medical-office/usa-1798-n-state-st-orem-ut-84057-usa/usa1145683"
+  },
+  {
+    "name": "Industrial For Lease — 4143 W 8370 S, West Jordan, UT 84088, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1.40",
+    "sqft": "16,320",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine; Cameron Fairbanks",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/4143-w-8370-s-for-lease/usa-4143-w-8370-s-west-jordan-ut-84088-usa/usa1145882"
+  },
+  {
+    "name": "Office For Lease — 1524 S 1100 E, Salt Lake City, UT 84105, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$22",
+    "sqft": "3,578",
+    "acres": "",
+    "brokers": "William Riedel",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1524-s-1100-e-for-lease/usa-1524-s-1100-e-salt-lake-city-ut-84105-usa/usa1146151"
+  },
+  {
+    "name": "Industrial For Lease — 6047 W Beagley Rd, West Valley City, UT 84128, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "309,750",
+    "acres": "18.5",
+    "brokers": "Rusty Bollow; Bobby Stevens",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/west-valley-logistics-center-building-4/usa-6047-w-beagley-rd-west-valley-city-ut-84128-usa/usa1145434"
+  },
+  {
+    "name": "Retail For Sale and Lease — 10700 N 5300 W, Highland, UT 84003, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$35",
+    "sqft": "11,832",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ten700/usa-10700-n-5300-w-highland-ut-84003-usa/usa1144672"
+  },
+  {
+    "name": "Office For Lease — 2175 S 3000 W, Charleston, UT 84032, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$18 / year",
+    "sqft": "4,187",
+    "acres": "",
+    "brokers": "Mark Haroldsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2175-w-3000-s-for-lease/usa-2175-s-3000-w-charleston-ut-84032-usa/usa1145078"
+  },
+  {
+    "name": "Office For Lease — 1215 N 500 W St, Orem, UT 84057, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$30 / year",
+    "sqft": "1,602",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/provo-office-retail-for-lease/usa-1215-n-500-w-st-orem-ut-84057-usa/usa1144962"
+  },
+  {
+    "name": "Office For Lease — 75 W Main St Ct, Alpine, UT 84004, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$20",
+    "sqft": "1,489",
+    "acres": "",
+    "brokers": "Andrew Whitworth",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-old-rock-church-building/usa-75-w-main-st-ct-alpine-ut-84004-usa/usa1145227"
+  },
+  {
+    "name": "Retail For Sublease — 135 Regent St, Salt Lake City, UT 84111, USA",
+    "type": "Retail",
+    "transaction": "FOR SUBLEASE",
+    "use_type": "",
+    "price": "$32 / year",
+    "sqft": "1,568",
+    "acres": "",
+    "brokers": "Mckay Fugal",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/on-regent-sublease/usa-135-regent-st-salt-lake-city-ut-84111-usa/usa1140690"
+  },
+  {
+    "name": "Office For Lease — 4525 S Wasatch Blvd, Cottonwood Heights, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$23.50 / year",
+    "sqft": "4,112",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/benchmark-plaza-for-lease/usa-4525-s-wasatch-blvd-cottonwood-heights-ut-84121-usa/usa1140618"
+  },
+  {
+    "name": "Industrial For Lease — 45 E 100 N, Spanish Fork, UT 84660, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$1",
+    "sqft": "6,319",
+    "acres": "",
+    "brokers": "Jason Dodge",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/spanish-fork-retailflex/usa-45-e-100-n-spanish-fork-ut-84660-usa/usa1139623"
+  },
+  {
+    "name": "Office For Lease — 428 E Winchester St, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$23",
+    "sqft": "1,298",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/commerce-park-building-1-for-lease/usa-428-e-winchester-st-murray-ut-84107-usa/usa1139562"
+  },
+  {
+    "name": "Office For Lease — 13961 Sprague Ln, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$27.50 / year",
+    "sqft": "3,364",
+    "acres": "",
+    "brokers": "Brandon Fugal; Angela Kroneberger; Josh Smith",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/minuteman-iii-for-lease/usa-13961-sprague-ln-draper-ut-84020-usa/usa1140115"
+  },
+  {
+    "name": "Office For Lease — 13697 S 200 W, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "180,000",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/136-center-3-for-lease/usa-13697-s-200-w-draper-ut-84020-usa/usa1140366"
+  },
+  {
+    "name": "Office For Lease — 333 S 520 W, Lindon, UT 84042, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$18.50",
+    "sqft": "32,563",
+    "acres": "",
+    "brokers": "Dan Donaldson; James Bullington",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/canopy-1-for-lease/usa-333-s-520-w-lindon-ut-84042-usa/usa1140483"
+  },
+  {
+    "name": "Retail For Sale and Lease — 12805 S Redwood Rd, Riverton, UT 84065, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$45",
+    "sqft": "40,000",
+    "acres": "8",
+    "brokers": "Bryant Parker; Brandon Fugal; Cameron Fairbanks",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/paige-retail-plaza-for-lease/usa-12805-s-redwood-rd-riverton-ut-84065-usa/usa1140494"
+  },
+  {
+    "name": "Office For Lease — 2696 N University Ave, Provo, UT 84604, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$15 / year",
+    "sqft": "4,769",
+    "acres": "3,000",
+    "brokers": "John Monson; Brandon Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2696-n-university-ave-for-lease/usa-2696-n-university-ave-provo-ut-84604-usa/usa1143400"
+  },
+  {
+    "name": "Office For Sale and Lease — 6045 S Fashion Blvd, Murray, UT 84107, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$32",
+    "sqft": "12,526",
+    "acres": "",
+    "brokers": "Peggy Garcia; Victoria Garcia",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/boutique-medical-office-for-sale-or-lease/usa-6045-s-fashion-blvd-murray-ut-84107-usa/usa1143579"
+  },
+  {
+    "name": "Office For Sublease — 7090 S Union Park Ave, Midvale, UT 84047, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$20",
+    "sqft": "2,492",
+    "acres": "",
+    "brokers": "Travis Yates; Vic Galanis; Alisha Knapp",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/union-woods-for-sublease/usa-7090-s-union-park-ave-midvale-ut-84047-usa/usa1143949"
+  },
+  {
+    "name": "Industrial For Lease — 300 S 6400 W, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "5,000,000",
+    "acres": "505",
+    "brokers": "Jeremy Jensen; Thomas Freeman; Travis Healey; Jeremy Terry",
+    "photos": "2026",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/copper-crossing-park/usa-300-s-6400-w-salt-lake-city-ut-84104-usa/usa1144428"
+  },
+  {
+    "name": "Industrial For Lease — 6228 W 700 S, Salt Lake City, UT 84104, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "38,907",
+    "acres": "",
+    "brokers": "Jeremy Jensen; Thomas Freeman; Travis Healey; Jeremy Terry",
+    "photos": "2026",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/copper-crossing-building-4/usa-6228-w-700-s-salt-lake-city-ut-84104-usa/usa1144343"
+  },
+  {
+    "name": "Office For Lease — 261 Riverbend Way, North Salt Lake, UT 84054, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$16.50 / year",
+    "sqft": "10,241",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "9",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverbend-3-for-lease/usa-261-riverbend-way-north-salt-lake-ut-84054-usa/usa1142787"
+  },
+  {
+    "name": "Land For sale — 3550 S Sheep Ln, Erda, UT 84074, USA",
+    "type": "Land",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "65.49",
+    "brokers": "Rusty Bollow; Bobby Stevens",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/erda-land/usa-3550-s-sheep-ln-erda-ut-84074-usa/usa1142861"
+  },
+  {
+    "name": "Office For Lease — Porter Rockwell Blvd & North Loop Rd, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "225,000",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-point-rockwell-one/usa-porter-rockwell-blvd-north-loop-rd-draper-ut-84020-usa/usa1142405"
+  },
+  {
+    "name": "Office For Lease — Porter Rockwell Blvd & North Loop Rd, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "36,000",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-point-promenade-one/usa-porter-rockwell-blvd-north-loop-rd-draper-ut-84020-usa/usa1142404"
+  },
+  {
+    "name": "Office For Lease — 2890 E Cottonwood Pkwy, Cottonwood Heights, UT 84121, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$31.50",
+    "sqft": "61,258",
+    "acres": "",
+    "brokers": "Vic Galanis; Travis Yates; Alisha Knapp",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/regence-building-for-lease/usa-2890-e-cottonwood-pkwy-cottonwood-heights-ut-84121-usa/usa1141235"
+  },
+  {
+    "name": "Industrial For Lease — 449 W Bearcat Dr, South Salt Lake, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "64,000",
+    "acres": "",
+    "brokers": "Rusty Lugo; Chris Kirk",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/time-square-flex-industrial-office-for-lease/usa-449-w-bearcat-dr-south-salt-lake-ut-84115-usa/usa1140933"
+  },
+  {
+    "name": "Industrial For Lease — 4252 N 1730 W, SPANISH FORK UTAH",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "100,344",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Terry; Jeremy Jensen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/stockman-flats/usa-4252-n-1730-w-spanish-fork-utah/usa1141559"
+  },
+  {
+    "name": "Office For Lease — 1333 S Valley Grove Way, Pleasant Grove, UT 84062, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$33",
+    "sqft": "87,790",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin; Brandon Fugal",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/valley-grove-iii-for-lease/usa-1333-s-valley-grove-way-pleasant-grove-ut-84062-usa/usa1140771"
+  },
+  {
+    "name": "Industrial For Lease — 3365 W 500 S Suite 100, Salt Lake City, UT",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "",
+    "sqft": "156,750",
+    "acres": "",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Terry; Jeremy Jensen",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/3365-w-500-s-suite-100/usa-3365-w-500-s-suite-100-salt-lake-city-ut/usa1141600"
+  },
+  {
+    "name": "Retail For sale — 2100 N Redwood Rd, Saratoga Springs, UT 84045, USA",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "",
+    "sqft": "7,350",
+    "acres": "14",
+    "brokers": "Zach Beaudry",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/holbrook-redwood-rd-nec-for-sale/usa-2100-n-redwood-rd-saratoga-springs-ut-84045-usa/usa1141701"
+  },
+  {
+    "name": "Office For Lease — 4548 Atherton Dr, Salt Lake City, UT 84123, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$16",
+    "sqft": "2,778",
+    "acres": "",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/atherton-office-for-lease/usa-4548-atherton-dr-salt-lake-city-ut-84123-usa/usa1141664"
+  },
+  {
+    "name": "Industrial For Lease — 900 N, Payson, UT 84651, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$0.90",
+    "sqft": "102,527",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/payson-central-tech-building-1/usa-900-n-payson-ut-84651-usa/usa1164557"
+  },
+  {
+    "name": "Land For sale — 2000 N Chappel Dr, Spanish Fork, UT 84660, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Development\nRelated Documents",
+    "price": "$11",
+    "sqft": "",
+    "acres": "50",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/50-acres-of-industrial-zoned-county-property-i-1-zoning/usa-2000-n-chappel-dr-spanish-fork-ut-84660-usa/usa1152009"
+  },
+  {
+    "name": "Office For Lease — 131 S 700 E St, American Fork, UT 84003, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$13.95",
+    "sqft": "581",
+    "acres": "",
+    "brokers": "Dan Ford",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/af-131-building-for-lease/usa-131-s-700-e-st-american-fork-ut-84003-usa/usa1139289"
+  },
+  {
+    "name": "Office For Lease — 2801 Decker Lake Dr, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$16",
+    "sqft": "33,903",
+    "acres": "",
+    "brokers": "Brandon Fugal; Angela Kroneberger; Josh Smith",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2801-decker-lake-drive/usa-2801-decker-lake-dr-west-valley-city-ut-84119-usa/usa1163880"
+  },
+  {
+    "name": "Office For Lease — 465 S 400 E, Salt Lake City, UT 84111, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$15.50",
+    "sqft": "25,221",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/465-plaza-for-lease/usa-465-s-400-e-salt-lake-city-ut-84111-usa/usa1141318"
+  },
+  {
+    "name": "Retail For Lease — 2572 W 4700 S Taylorsville, UT 84129",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$9",
+    "sqft": "41,750",
+    "acres": "",
+    "brokers": "Tim Simonsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/westwood-shopping-center/usa-2572-w-4700-s-taylorsville-ut-84129/usa1087741"
+  },
+  {
+    "name": "Office For Lease — 180 N University Ave, Provo, UT 84601, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$19.95",
+    "sqft": "12,919",
+    "acres": "",
+    "brokers": "Brandon Fugal; John Monson",
+    "photos": "12",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/zions-bank-financial-center-for-lease/usa-180-n-university-ave-provo-ut-84601-usa/usa1154652"
+  },
+  {
+    "name": "Office For Lease — 2850 Decker Lake Dr, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$23",
+    "sqft": "60,908",
+    "acres": "",
+    "brokers": "Brandon Fugal; Angela Kroneberger; Josh Smith",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lake-pointe-1/usa-2850-decker-lake-dr-west-valley-city-ut-84119-usa/usa1163876"
+  },
+  {
+    "name": "Office For Lease — 2875 Decker Lake Dr, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$23",
+    "sqft": "111,814",
+    "acres": "",
+    "brokers": "Brandon Fugal; Angela Kroneberger; Josh Smith",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lake-pointe-3/usa-2875-decker-lake-dr-west-valley-city-ut-84119-usa/usa1163878"
+  },
+  {
+    "name": "Retail For Lease — 9010 South Redwood Road, West Jordan, UT 84088",
+    "type": "Retail",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$20",
+    "sqft": "4,132",
+    "acres": "",
+    "brokers": "Lori Coburn",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/jordan-valley-shopping-center/usa-9010-south-redwood-road-west-jordan-ut-84088/usa1039073"
+  },
+  {
+    "name": "Office For Lease — 255 Admiral Byrd Rd, Salt Lake City, UT 84116, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$23",
+    "sqft": "38,000",
+    "acres": "",
+    "brokers": "Travis Yates; Alisha Knapp; Vic Galanis",
+    "photos": "35",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/255-admiral-byrd-for-lease/usa-255-admiral-byrd-rd-salt-lake-city-ut-84116-usa/usa1159753"
+  },
+  {
+    "name": "Office For Lease — 175 W 200 S Salt Lake City, UT 84101",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$16",
+    "sqft": "47,471",
+    "acres": "",
+    "brokers": "Rusty Lugo; Chris Kirk",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-axis-building/usa-175-w-200-s-salt-lake-city-ut-84101/usa1090496"
+  },
+  {
+    "name": "Office For Lease — 1100 W Traverse Pkwy, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$29",
+    "sqft": "26,172",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/traverse-mountain-ii/usa-1100-w-traverse-pkwy-lehi-ut-84043-usa/usa1112291"
+  },
+  {
+    "name": "Office For Lease — 545 E University Parkway Orem, UT 84097",
+    "type": "Office",
+    "transaction": "For sale",
+    "use_type": "",
+    "price": "$28.50",
+    "sqft": "64,288",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/university-place-tower/usa-545-e-university-parkway-orem-ut-84097/usa1078229"
+  },
+  {
+    "name": "Office For Lease — 1010 S 1100 W, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$34",
+    "sqft": "7,200",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pioneer-plaza-retail-office-for-lease/usa-1010-s-1100-w-lehi-ut-84043-usa/usa1113794"
+  },
+  {
+    "name": "Retail For Lease — 2850 S 8400 W Magna, UT 84044",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$32",
+    "sqft": "1,548",
+    "acres": "",
+    "brokers": "Dan Ford; Gordon Jacobson",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/magna-retail/usa-2850-s-8400-w-magna-ut-84044/usa1097457"
+  },
+  {
+    "name": "Retail For Lease — 9955 N 4700 W, Highland, UT 84003, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$45",
+    "sqft": "3,037",
+    "acres": "",
+    "brokers": "Spencer Croshaw",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/retail-for-lease/usa-9955-n-4700-w-highland-ut-84003-usa/usa1163301"
+  },
+  {
+    "name": "Retail For Lease — 1831 W S Jordan Pkwy, South Jordan, UT 84095, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$38",
+    "sqft": "4,025",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/parkway-plaza/usa-1831-w-s-jordan-pkwy-south-jordan-ut-84095-usa/usa1123329"
+  },
+  {
+    "name": "Retail For Lease — 500 S N County Blvd, Pleasant Grove, UT 84062, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$38",
+    "sqft": "4,576",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/strawberry-square/usa-500-s-n-county-blvd-pleasant-grove-ut-84062-usa/usa1144206"
+  },
+  {
+    "name": "Retail For Lease — 1288 W Pleasant Grove Blvd, Pleasant Grove, UT 84062, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$40",
+    "sqft": "2,400",
+    "acres": "",
+    "brokers": "Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-boulevard/usa-1288-w-pleasant-grove-blvd-pleasant-grove-ut-84062-usa/usa1141649"
+  },
+  {
+    "name": "Retail For Lease — 2727 E 400 N, Spanish Fork, UT 84660, USA",
+    "type": "Retail",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$40",
+    "sqft": "8,995",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/canyon-court-retail/usa-2727-e-400-n-spanish-fork-ut-84660-usa/usa1158302"
+  },
+  {
+    "name": "Office For Lease — 115 N Geneva Rd, Vineyard, UT 84059, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$300",
+    "sqft": "2,908",
+    "acres": "",
+    "brokers": "Dan Ford; Kendall Hawkins",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/geneva-road-office-for-lease/usa-115-n-geneva-rd-vineyard-ut-84059-usa/usa1149135"
+  },
+  {
+    "name": "Office For Lease — 2091 E Murray Holladay Rd, Holladay, UT 84117, USA",
+    "type": "Office",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$900",
+    "sqft": "1,352",
+    "acres": "",
+    "brokers": "Tanner Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/2091-e-murray-holladay-rd-for-lease/usa-2091-e-murray-holladay-rd-holladay-ut-84117-usa/usa1111696"
+  },
+  {
+    "name": "Industrial For Lease — S Gold Ky Ln, Lakeview, UT 84058, USA",
+    "type": "Industrial",
+    "transaction": "FOR LEASE",
+    "use_type": "",
+    "price": "$1,450",
+    "sqft": "2,468",
+    "acres": "",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industrialflex-units/usa-s-gold-ky-ln-lakeview-ut-84058-usa/usa1160087"
+  },
+  {
+    "name": "Office For Sale and Lease — 194 E 860 S, Orem, UT 84058, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$350,000",
+    "sqft": "1,920",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "4",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/orem-blvd-end-cap-office/usa-194-e-860-s-orem-ut-84058-usa/usa1164311"
+  },
+  {
+    "name": "Office For Sale and Lease — 777 N 500 W, Provo, UT 84601, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$425,000",
+    "sqft": "3,024",
+    "acres": "",
+    "brokers": "Spencer Croshaw",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/stand-alone-medical-office-building-for-sale-or-lease/usa-777-n-500-w-provo-ut-84601-usa/usa1156946"
+  },
+  {
+    "name": "Office For Sale and Lease — 110 S 100 W, Payson, UT 84651, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$450,000",
+    "sqft": "1,647",
+    "acres": "0.25",
+    "brokers": "Spencer Croshaw",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/stand-alone-professional-office-building-for-sale-or-lease/usa-110-s-100-w-payson-ut-84651-usa/usa1156944"
+  },
+  {
+    "name": "Office For sale — 10412 1055 W, South Jordan, UT 84095, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$478,400",
+    "sqft": "1,472",
+    "acres": "",
+    "brokers": "Derek Sawaya",
+    "photos": "17",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/10412-s-1055-w/usa-10412-1055-w-south-jordan-ut-84095-usa/usa1164198"
+  },
+  {
+    "name": "Land For sale — 2177 N Hillcrest Rd, Saratoga Springs, UT 84045, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "",
+    "sqft": "",
+    "acres": "0.71",
+    "brokers": "Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/hillcrest-rd-land-for-sale/usa-2177-n-hillcrest-rd-saratoga-springs-ut-84045-usa/usa1128591"
+  },
+  {
+    "name": "Office For sale — 321 W 1300 S, Heber City, UT 84032, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$600,000",
+    "sqft": "1,323",
+    "acres": "",
+    "brokers": "Mark Haroldsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/heber-valley-station/usa-321-w-1300-s-heber-city-ut-84032-usa/usa1155278"
+  },
+  {
+    "name": "Office For sale — 276 E 12200 S, Draper, UT 84020, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$648,000",
+    "sqft": "2,160",
+    "acres": "",
+    "brokers": "David Heninger",
+    "photos": "15",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/draper-office-condo/usa-276-e-12200-s-draper-ut-84020-usa/usa1164630"
+  },
+  {
+    "name": "Industrial For sale — 897 W 100 N, North Salt Lake, UT 84054, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$650,000",
+    "sqft": "2,070",
+    "acres": "",
+    "brokers": "Brandon Goodman; Nate Monson; Sage Shepard",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/industrial-condo-for-sale/usa-897-w-100-n-north-salt-lake-ut-84054-usa/usa1160094"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 2601 Mountain Vista Pkwy, Provo, UT 84606, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "$1.35",
+    "sqft": "68,280",
+    "acres": "",
+    "brokers": "Dan Donaldson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ironworks-industrial-condos/usa-2601-mountain-vista-pkwy-provo-ut-84606-usa/usa1159192"
+  },
+  {
+    "name": "Land For sale — 992 W 9000 S, West Jordan, UT 84088, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$775,000",
+    "sqft": "",
+    "acres": "1.27",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/west-jordan-city-land/usa-992-w-9000-s-west-jordan-ut-84088-usa/usa1164447"
+  },
+  {
+    "name": "Office For Sale and Lease — 481 E 1000 S, Pleasant Grove, UT 84062, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$780,000",
+    "sqft": "3,259",
+    "acres": "",
+    "brokers": "J.D. Brisk",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pleasant-grove-cityside-building/usa-481-e-1000-s-pleasant-grove-ut-84062-usa/usa1163481"
+  },
+  {
+    "name": "Land For sale — 1345 Old Lincoln Hwy, Grantsville, UT 84029, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$799,000",
+    "sqft": "",
+    "acres": "4",
+    "brokers": "Wyatt McRaney; Gordon Jacobson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/grantsville-land/usa-1345-old-lincoln-hwy-grantsville-ut-84029-usa/usa1161828"
+  },
+  {
+    "name": "Land For sale — 2123 N Hillcrest Rd, Saratoga Springs, UT 84045, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$806,014",
+    "sqft": "",
+    "acres": "0.84",
+    "brokers": "Richard Dodge; Jason Dodge",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/hillcrest-point-commercial-lot-4-for-sale/usa-2123-n-hillcrest-rd-saratoga-springs-ut-84045-usa/usa1155181"
+  },
+  {
+    "name": "Land For sale — 12872 South 3600 West Riverton, UT 84065",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$850,000",
+    "sqft": "",
+    "acres": "0.81",
+    "brokers": "Peggy Garcia; Victoria Garcia",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverton-land/usa-12872-south-3600-west-riverton-ut-84065/usa1099765"
+  },
+  {
+    "name": "Industrial For sale — 262 S 671 W, Pleasant Grove, UT 84062, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "Flex / Light\nRelated Documents\nDownload Brochure\nLocation\nOpen map\nMap\nSatellite\nKeyboard shortcuts",
+    "price": "$863,750",
+    "sqft": "3,455",
+    "acres": "",
+    "brokers": "David Heninger",
+    "photos": "11",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/262-s-671-w/usa-262-s-671-w-pleasant-grove-ut-84062-usa/usa1165995"
+  },
+  {
+    "name": "Land For sale — 14114 S Rosecrest Rd Herriman, UT 84096",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$875,000",
+    "sqft": "",
+    "acres": "1.34",
+    "brokers": "Tanner Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1411-south-rescrest-road/usa-14114-s-rosecrest-rd-herriman-ut-84096/usa1098009"
+  },
+  {
+    "name": "Office For sale — 2696 N University Ave, Provo, UT 84604, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$895,000",
+    "sqft": "4,769",
+    "acres": "",
+    "brokers": "John Monson; Courtney Geary",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/office-condo-for-sale/usa-2696-n-university-ave-provo-ut-84604-usa/usa1137811"
+  },
+  {
+    "name": "Office For sale — 1750 Research Way, West Valley City, UT 84119, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$940,000",
+    "sqft": "4,000",
+    "acres": "2.17",
+    "brokers": "Andrew Whitworth",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/webster-office-condos-for-sale/usa-1750-research-way-west-valley-city-ut-84119-usa/usa1155207"
+  },
+  {
+    "name": "Office For sale — 3115 Lion Ln, Holladay, UT 84121, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$990,000",
+    "sqft": "3,277",
+    "acres": "",
+    "brokers": "Howard Layton",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/millpointe-office-condos-for-sale/usa-3115-lion-ln-holladay-ut-84121-usa/usa1159168"
+  },
+  {
+    "name": "Retail For sale — 7665 Main St, Midvale, UT 84047, USA",
+    "type": "Retail",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,000,000",
+    "sqft": "4,948",
+    "acres": "",
+    "brokers": "Eric Larsen",
+    "photos": "18",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/the-phillips-building-midvale/usa-7665-main-st-midvale-ut-84047-usa/usa1158404"
+  },
+  {
+    "name": "Office For sale — 613 Fort Union Blvd, Midvale, UT 84047, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,008,600",
+    "sqft": "3,362",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/midvale-office-building-investment-opportunity/usa-613-fort-union-blvd-midvale-ut-84047-usa/usa1131409"
+  },
+  {
+    "name": "Land For sale — 26 E Main St, Lehi, UT 84043, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Mixed Use\nRelated Documents",
+    "price": "$1,100,000",
+    "sqft": "",
+    "acres": "0.27",
+    "brokers": "Lance Allred",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/26-e-main-lehi-ember-hotel/usa-26-e-main-st-lehi-ut-84043-usa/usa1155645"
+  },
+  {
+    "name": "Office For sale — 533 S 700 E, Salt Lake City, UT 84102, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,100,000",
+    "sqft": "3,406",
+    "acres": "0.14",
+    "brokers": "Tanner Riedel",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/533-s-700-e/usa-533-s-700-e-salt-lake-city-ut-84102-usa/usa1134960"
+  },
+  {
+    "name": "Land For sale — 3497 W 11400 S, South Jordan, UT 84095, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,150,000",
+    "sqft": "",
+    "acres": "0.75",
+    "brokers": "Brandon Goodman; Sage Shepard; Nate Monson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/south-jordan-land-parcel-for-sale/usa-3497-w-11400-s-south-jordan-ut-84095-usa/usa1152919"
+  },
+  {
+    "name": "Office For Sale and Lease — 327 W Gordon Ave, Layton, UT 84041, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$1,150,000",
+    "sqft": "4,116",
+    "acres": "",
+    "brokers": "Andrew Whitworth; Eric Larsen",
+    "photos": "10",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/granite-equity-plaza-3-for-sale-or-lease/usa-327-w-gordon-ave-layton-ut-84041-usa/usa1157124"
+  },
+  {
+    "name": "Land For sale — 1699 W 820 N, Provo, UT 84601, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,183,960",
+    "sqft": "",
+    "acres": "1.51",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/provo-flex-land-for-sale/usa-1699-w-820-n-provo-ut-84601-usa/usa1144069"
+  },
+  {
+    "name": "Office For sale — 391 N Main St, Spanish Fork, UT 84660, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,200,000",
+    "sqft": "4,459",
+    "acres": "",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "13",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/prime-main-street-office-suite-for-sale/usa-391-n-main-st-spanish-fork-ut-84660-usa/usa1162681"
+  },
+  {
+    "name": "Land For sale — 576 S 330 E, American Fork, UT 84003, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,300,000",
+    "sqft": "2,962",
+    "acres": "0.37",
+    "brokers": "Brandon Goodman; Nate Monson",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/american-fork-land/usa-576-s-330-e-american-fork-ut-84003-usa/usa1159285"
+  },
+  {
+    "name": "Land For sale — 4053 S 7200 W, West Valley City, UT 84044, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,306,800",
+    "sqft": "",
+    "acres": "2",
+    "brokers": "Spencer Croshaw; Justin Irvine",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/west-valley-city-land/usa-4053-s-7200-w-west-valley-city-ut-84044-usa/usa1157991"
+  },
+  {
+    "name": "Land For sale — 4580 S 200 W, Murray, UT 84107, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,350,000",
+    "sqft": "",
+    "acres": "0.61",
+    "brokers": "Tanner Riedel; William Riedel",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/small-ios-site-located-immediately-off-of-i-15/usa-4580-s-200-w-murray-ut-84107-usa/usa1154471"
+  },
+  {
+    "name": "Retail For Sale and Lease — 244 N Main St, Spanish Fork, UT 84660, USA",
+    "type": "Retail",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$1,400,000",
+    "sqft": "6,801",
+    "acres": "",
+    "brokers": "Dave Runnells",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/preloved-building/usa-244-n-main-st-spanish-fork-ut-84660-usa/usa1163575"
+  },
+  {
+    "name": "Retail For sale — 3337 W 6200 S, Taylorsville, UT 84129, USA",
+    "type": "Retail",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,450,000",
+    "sqft": "7,125",
+    "acres": "0.75",
+    "brokers": "John Bushnell",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/day-care/usa-3337-w-6200-s-taylorsville-ut-84129-usa/usa1155318"
+  },
+  {
+    "name": "Retail For sale — 665 E 400 S, Springville, UT 84663, USA",
+    "type": "Retail",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,450,000",
+    "sqft": "5,141",
+    "acres": "",
+    "brokers": "Bryant Parker",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/anytime-fitness-for-sale/usa-665-e-400-s-springville-ut-84663-usa/usa1128901"
+  },
+  {
+    "name": "Office For sale — 497 W 14600 S, Bluffdale, UT 84065, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,450,000",
+    "sqft": "3,500",
+    "acres": "0.65",
+    "brokers": "Justin Irvine; James Yeates",
+    "photos": "13",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/bluffdale-building/usa-497-w-14600-s-bluffdale-ut-84065-usa/usa1164164"
+  },
+  {
+    "name": "Office For sale — 225 W State St, Lehi, UT 84043, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,500,000",
+    "sqft": "842",
+    "acres": "",
+    "brokers": "Richard Dodge",
+    "photos": "16",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lehi-office-building-for-sale/usa-225-w-state-st-lehi-ut-84043-usa/usa1154820"
+  },
+  {
+    "name": "Land For sale — 1400 N, Springville, UT 84663, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,500,000",
+    "sqft": "",
+    "acres": "3.22",
+    "brokers": "Wyatt McRaney",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/springville-exit-land/usa-1400-n-springville-ut-84663-usa/usa1124788"
+  },
+  {
+    "name": "Specialty For sale — 384 S 500 E, American Fork, UT 84003",
+    "type": "Specialty",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,531,250",
+    "sqft": "",
+    "acres": ".71",
+    "brokers": "Dan Ford; Tim Simonsen",
+    "photos": "3",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/af-71-acres-commercial-land/usa-384-s-500-e-american-fork-ut-84003/usa1110169"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 51 E 200 N, Alpine, UT 84004, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "$1,590,000",
+    "sqft": "8,800",
+    "acres": "0.33",
+    "brokers": "Eric Larsen",
+    "photos": "16",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/alpine-warehouse-flex/usa-51-e-200-n-alpine-ut-84004-usa/usa1161772"
+  },
+  {
+    "name": "Office For sale — 233 S Pleasant Grove Blvd, Pleasant Grove, UT 84062, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,784,670",
+    "sqft": "6,262",
+    "acres": "",
+    "brokers": "Dan Donaldson",
+    "photos": "8",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/pleasant-grove-office-for-sale/usa-233-s-pleasant-grove-blvd-pleasant-grove-ut-84062-usa/usa1160373"
+  },
+  {
+    "name": "Office For sale — 68 S Main St, Salt Lake City, UT 84101, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,799,000",
+    "sqft": "5,517",
+    "acres": "",
+    "brokers": "Tyler Broussard; Vic Galanis",
+    "photos": "31",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/mcintyre-building-5517-sf-office-for-sale/usa-68-s-main-st-salt-lake-city-ut-84101-usa/usa1159751"
+  },
+  {
+    "name": "Land For sale — 1032 N Redwood Rd, Saratoga Springs, UT 84045, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$1,970,654.40",
+    "sqft": "",
+    "acres": "3.77",
+    "brokers": "Brandon Fugal",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/riverview-townhomes-mixed-use-commercial-land/usa-1032-n-redwood-rd-saratoga-springs-ut-84045-usa/usa1137657"
+  },
+  {
+    "name": "Industrial For sale — 383 N 700 W, North Salt Lake, UT 84054, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "Warehouse / Distribution\nRelated Documents",
+    "price": "$1,992,000",
+    "sqft": "8,300",
+    "acres": "",
+    "brokers": "Jeremy Terry; Skyler Smith",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/for-sale-1992000-240-psf/usa-383-n-700-w-north-salt-lake-ut-84054-usa/usa1164283"
+  },
+  {
+    "name": "Industrial For sale — 250 W Plymouth Ave S, Salt Lake City, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,100,000",
+    "sqft": "8,400",
+    "acres": "0.38",
+    "brokers": "Thomas Freeman; Travis Healey; Jeremy Terry; Jeremy Jensen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/250-plymouth-ave/usa-250-w-plymouth-ave-s-salt-lake-city-ut-84115-usa/usa1164664"
+  },
+  {
+    "name": "Office For sale — 623 Fort Union Blvd, Midvale, UT 84047, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,138,400",
+    "sqft": "7,128",
+    "acres": "",
+    "brokers": "Brandon Fugal; Josh Smith; Angela Kroneberger",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/midvale-office-building-investment-opportunity/usa-623-fort-union-blvd-midvale-ut-84047-usa/usa1131406"
+  },
+  {
+    "name": "Land For sale — 5570 S 1450 W, Spanish Fork, UT 84660, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "Agricultural\nRelated Documents",
+    "price": "$769,500",
+    "sqft": "",
+    "acres": "5.70",
+    "brokers": "Jarrod Hunt; Gordon Jacobson",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/ottesen-farmland-5570-south-1450-west-for-sale/usa-5570-s-1450-w-spanish-fork-ut-84660-usa/usa1137064"
+  },
+  {
+    "name": "Office For Sale and Lease — 5255 W 11000 N, Highland, UT 84003, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$2,255,825",
+    "sqft": "28,300",
+    "acres": "",
+    "brokers": "James Bullington",
+    "photos": "11",
+    "year": "2008",
+    "url": "https://www.colliers.com/en/properties/highland-office-for-sale-or-for-lease/usa-5255-w-11000-n-highland-ut-84003-usa/usa1154927"
+  },
+  {
+    "name": "Land For sale — 2000 S Lakeview Pkwy, Orem, UT 84058 USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$30.00",
+    "sqft": "",
+    "acres": "1.75",
+    "brokers": "Spencer Croshaw",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/orem-land-ne-corner-lakeview-pkwy/usa-2000-s-lakeview-pkwy-orem-ut-84058-usa/usa1143237"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 2052 W 500 N, Springville, UT 84663, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$2,350,000",
+    "sqft": "10,232",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "14",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/springville-flex-warehouses/usa-2052-w-500-n-springville-ut-84663-usa/usa1162040"
+  },
+  {
+    "name": "Retail For sale — 3311 S 700 E, Salt Lake City, UT 84106",
+    "type": "Retail",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,362,997",
+    "sqft": "3,025",
+    "acres": "0.61",
+    "brokers": "Jereme Snyder; Eric Carlton; Sage Shepard",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/corporate-7-eleven-recently-renewed-lease/usa-3311-s-700-e-salt-lake-city-ut-84106/usa1147074"
+  },
+  {
+    "name": "Land For sale — 1600 Wallace Dr, Springville, UT 84663, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,378,000",
+    "sqft": "",
+    "acres": "4.55",
+    "brokers": "Tim Simonsen",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/nwc-1600-s-wallace-dr/usa-1600-wallace-dr-springville-ut-84663-usa/usa1156479"
+  },
+  {
+    "name": "Office For sale — 272 W 200 N, Lindon, UT 84042, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,390,000",
+    "sqft": "11,702",
+    "acres": "0.65",
+    "brokers": "Brandon Huntsman; Josh Martin",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/lindon-office-building-for-sale/usa-272-w-200-n-lindon-ut-84042-usa/usa1155952"
+  },
+  {
+    "name": "Industrial For sale — 1418 W Center St, Orem, UT 84057, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,400,000",
+    "sqft": "8,469",
+    "acres": "0.431",
+    "brokers": "John Monson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1418-w-center-street-plaza-center/usa-1418-w-center-st-orem-ut-84057-usa/usa1154280"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 711 S University Ave, Provo, UT 84601, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Flex / Light\nBuilding Class\nClass C\nRelated Documents",
+    "price": "$2,478,000",
+    "sqft": "11,800",
+    "acres": "",
+    "brokers": "James Yeates; Justin Irvine",
+    "photos": "13",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/provo-industrial-flex-space/usa-711-s-university-ave-provo-ut-84601-usa/usa1164793"
+  },
+  {
+    "name": "Office For Sale and Lease — 2230 N University Pkwy, Provo, UT 84604, USA",
+    "type": "Office",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$2,500,000",
+    "sqft": "11,426",
+    "acres": "3,000",
+    "brokers": "Dave Runnells",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/banzai-building-for-sale-or-lease/usa-2230-n-university-pkwy-provo-ut-84604-usa/usa1156254"
+  },
+  {
+    "name": "Retail For Sale and Lease — 836 S Spanish Fork Pkwy, Spanish Fork, UT 84660, USA",
+    "type": "Retail",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "",
+    "price": "$2,500,000",
+    "sqft": "3,000",
+    "acres": "",
+    "brokers": "Dave Runnells",
+    "photos": "6",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/sodamix-two-tenant-building/usa-836-s-spanish-fork-pkwy-spanish-fork-ut-84660-usa/usa1163441"
+  },
+  {
+    "name": "Office For sale — 9075 S Riverside Dr, Sandy, UT 84070, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,550,000",
+    "sqft": "10,875",
+    "acres": "1.26",
+    "brokers": "Mark Haroldsen",
+    "photos": "2",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/9075-s-riverside-for-sale/usa-9075-s-riverside-dr-sandy-ut-84070-usa/usa1138209"
+  },
+  {
+    "name": "Office For sale — 580 S State St, Orem, UT 84058, USA",
+    "type": "Office",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,560,425",
+    "sqft": "14,631",
+    "acres": "",
+    "brokers": "John Monson",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/troon-office-condos-for-sale/usa-580-s-state-st-orem-ut-84058-usa/usa1159988"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 1299 W State St, Pleasant Grove, UT 84062, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Flex / Light\nLocation\nOpen map\nMap\nSatellite\nKeyboard shortcuts",
+    "price": "$2,600,000",
+    "sqft": "6,717",
+    "acres": "1.24",
+    "brokers": "Scott Aders",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/1299-w-state-road/usa-1299-w-state-st-pleasant-grove-ut-84062-usa/usa1160327"
+  },
+  {
+    "name": "Land For sale — 2134 W 3000 S, Heber City, UT 84032, USA",
+    "type": "Land",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,750,000",
+    "sqft": "",
+    "acres": "3.37",
+    "brokers": "Brent Haight",
+    "photos": "1",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/prime-commercial-land-heber/usa-2134-w-3000-s-heber-city-ut-84032-usa/usa1130545"
+  },
+  {
+    "name": "Industrial For sale — 3035 3600 W, West Valley City, UT 84119, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE",
+    "use_type": "",
+    "price": "$2,800,000",
+    "sqft": "14,793",
+    "acres": "1.04",
+    "brokers": "William Riedel",
+    "photos": "5",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/3035-s-3600-w-for-sale/usa-3035-3600-w-west-valley-city-ut-84119-usa/usa1161508"
+  },
+  {
+    "name": "Industrial For Sale and Lease — 65 W Century Pk Wy, South Salt Lake, UT 84115, USA",
+    "type": "Industrial",
+    "transaction": "FOR SALE AND LEASE",
+    "use_type": "Flex / Light\nRelated Documents",
+    "price": "$2,850,000",
+    "sqft": "18,502",
+    "acres": "1.11",
+    "brokers": "Skyler Smith; Jeremy Terry",
+    "photos": "7",
+    "year": "",
+    "url": "https://www.colliers.com/en/properties/65-w-century-park-way/usa-65-w-century-pk-wy-south-salt-lake-ut-84115-usa/usa1163559"
+  }
+];
+
+// ====== RENDER TABLE ======
+let sortCol = -1, sortAsc = true;
+
+function getTag(type) {
+  const map = { 'Office': 'tag-office', 'Industrial': 'tag-industrial', 'Retail': 'tag-retail', 'Land': 'tag-land', 'Specialty': 'tag-specialty' };
+  return '<span class="tag ' + (map[type] || '') + '">' + (type || '—') + '</span>';
+}
+
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = PROPERTIES.map((p, i) => {
+    const show = p.name || p.brokers || p.price || p.sqft;
+    if (!show) return '';
+    return '<tr data-idx="' + i + '">' +
+      '<td><a href="' + (p.url || '#') + '" target="_blank" style="color:#0f3460;text-decoration:none;">' + (p.name || 'Untitled').substring(0, 70) + '</a></td>' +
+      '<td>' + getTag(p.type) + '</td>' +
+      '<td style="white-space:nowrap;">' + (p.price || '—') + '</td>' +
+      '<td style="white-space:nowrap;">' + (p.sqft ? p.sqft + ' SF' : (p.acres ? p.acres + ' ac' : '—')) + '</td>' +
+      '<td>' + (p.acres || '—') + '</td>' +
+      '<td style="font-size:0.82rem;">' + (p.brokers || '—') + '</td>' +
+      '<td>' + (p.transaction || '—').replace('FOR ', '') + '</td>' +
+    '</tr>';
+  }).join('');
+  
+  // Update stats
+  const types = {}, trans = {};
+  let priced = 0;
+  PROPERTIES.forEach(p => {
+    if (p.type) types[p.type] = (types[p.type] || 0) + 1;
+    if (p.transaction) trans[p.transaction] = (trans[p.transaction] || 0) + 1;
+    if (p.price) priced++;
+  });
+  document.getElementById('stat-total').textContent = PROPERTIES.length;
+  document.getElementById('stat-office').textContent = types['Office'] || 0;
+  document.getElementById('stat-industrial').textContent = types['Industrial'] || 0;
+  document.getElementById('stat-retail').textContent = types['Retail'] || 0;
+  document.getElementById('stat-land').textContent = types['Land'] || 0;
+  document.getElementById('stat-priced').textContent = priced;
+}
+
+function filterTable() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('#table-body tr').forEach(tr => {
+    const text = (Array.from(tr.cells).map(c => c.textContent).join(' ')).toLowerCase();
+    tr.classList.toggle('hidden', q && !text.includes(q));
+  });
+}
+
+function sortTable(col) {
+  if (sortCol === col) { sortAsc = !sortAsc; }
+  else { sortCol = col; sortAsc = true; }
+  
+  document.querySelectorAll('th').forEach(th => th.classList.remove('active'));
+  document.getElementById('th-' + col).classList.add('active');
+  document.getElementById('th-' + col).querySelector('.sort-icon').textContent = sortAsc ? '▲' : '▼';
+  
+  const rows = Array.from(document.querySelectorAll('#table-body tr'));
+  rows.sort((a, b) => {
+    let va = a.cells[col]?.textContent.trim().replace(/,/g, '') || '';
+    let vb = b.cells[col]?.textContent.trim().replace(/,/g, '') || '';
+    const na = parseFloat(va), nb = parseFloat(vb);
+    if (!isNaN(na) && !isNaN(nb)) return sortAsc ? na - nb : nb - na;
+    return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+  });
+  
+  const tbody = document.getElementById('table-body');
+  rows.forEach(r => tbody.appendChild(r));
+  filterTable();
+}
+
+function parseCSVRow(raw) {
+  const vals = [];
+  let cur = '', inQ = false;
+  for (const ch of raw + ',') {
+    if (ch === '"') { inQ = !inQ; continue; }
+    if (ch === ',' && !inQ) { vals.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  return vals;
+}
+
+function downloadCSV() {
+  // Build CSV inline from data
+  const headers = ['Name','Type','Transaction','Price','SqFt','Acres','Use Type','Brokers','Photos','Year','URL'];
+  const rows = PROPERTIES.map(p => [
+    p.name, p.type, p.transaction, p.price, p.sqft, p.acres,
+    p.use_type || '', p.brokers, p.photos || '', p.year || '', p.url
+  ].map(v => '"' + (v || '').replace(/"/g, '""') + '"').join(','));
+  const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+  
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'colliers_utah_portfolio_405.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function showEmailGate() {
+  document.getElementById('email-modal').classList.add('show');
+}
+
+function hideEmailGate() {
+  document.getElementById('email-modal').classList.remove('show');
+  downloadCSV();
+}
+
+function sendDownload() {
+  const email = document.getElementById('email-input').value.trim();
+  if (!email || !email.includes('@')) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+  // In production this would POST to a backend
+  alert('✅ Download link sent to ' + email + '\n\n(For demo: CSV will download now)');
+  hideEmailGate();
+}
+
+// Init
+renderTable();
+
+// Close email modal on backdrop click
+document.getElementById('email-modal').addEventListener('click', function(e) {
+  if (e.target === this) hideEmailGate();
+});
+
+// Keyboard shortcuts
+document.getElementById('search').addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') this.value = '', filterTable();
+  if (e.key === 'Enter' && this.value) filterTable();
+});
+</script>
+</body>
+</html>
